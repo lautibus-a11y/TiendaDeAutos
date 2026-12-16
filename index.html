@@ -2780,9 +2780,224 @@
     .hidden {
       display: none !important;
     }
+
+    /* ==========================================================================
+       MOBILE-ONLY UX/UI OVERRIDES (ESCRITORIO INTACTO)
+       ========================================================================== */
+    .mobile-scroll-progress,
+    .carousel-btn-mobile,
+    .mobile-filter-toggle {
+      display: none;
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 991px) {
+      /* Cabecera mobile: sin botón Contacto arriba */
+      .nav-contact-btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      /* Barra de progreso de scroll y efecto reveal mejorado solo en mobile */
+      .mobile-scroll-progress {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        z-index: 2000;
+        background: var(--color-accent);
+        box-shadow: 0 0 12px var(--color-accent-glow);
+        pointer-events: none;
+        transition: width 0.08s linear;
+      }
+
+      .reveal {
+        transform: translateY(28px) scale(0.985);
+      }
+
+      .reveal.is-visible {
+        transform: translateY(0) scale(1);
+      }
+
+      .vehicle-card.mobile-card-reveal {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+        transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo), border-color var(--transition-fast);
+      }
+
+      .vehicle-card.mobile-card-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* Curaduría Automotriz (Carrusel 3D): flechas abajo + mejores espaciados */
+      .featured-section {
+        padding: 64px 0 72px;
+      }
+
+      .featured-section .section-header-flex {
+        margin-bottom: 24px;
+        text-align: center;
+        align-items: center;
+      }
+
+      .featured-section .section-header-flex .carousel-controls {
+        display: none;
+      }
+
+      .coverflow-viewport {
+        height: 415px;
+        perspective: 1100px;
+      }
+
+      .coverflow-card {
+        width: 78%;
+        max-width: 315px;
+        height: 388px;
+      }
+
+      .coverflow-img-wrap {
+        height: 215px;
+      }
+
+      .coverflow-body {
+        padding: 16px 18px 18px;
+        gap: 10px;
+      }
+
+      .coverflow-model {
+        font-size: 1.18rem;
+      }
+
+      .coverflow-price {
+        font-size: 1.15rem;
+      }
+
+      .carousel-bottom-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 20px;
+        padding: 0 20px;
+      }
+
+      .carousel-bottom-nav .carousel-dots {
+        margin-top: 0;
+      }
+
+      .carousel-btn-mobile {
+        display: flex;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+      }
+
+      /* Catálogo mobile: buscador más corto + botón circular de filtros hamburguesa */
+      .catalog-section {
+        padding: 64px 0 84px;
+      }
+
+      .search-bar-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 92%;
+        margin: 24px auto 20px;
+      }
+
+      .search-input-box {
+        flex: 1;
+        min-width: 0;
+        height: 48px;
+        padding: 4px 14px;
+        border-radius: var(--radius-pill);
+      }
+
+      .search-icon {
+        width: 17px;
+        height: 17px;
+        margin-right: 10px;
+      }
+
+      .search-input {
+        font-size: 0.86rem;
+      }
+
+      .mobile-filter-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 50%;
+        background: var(--color-bg-card);
+        border: 1.5px solid var(--glass-border-hover);
+        color: var(--color-white);
+        transition: all var(--transition-fast);
+      }
+
+      .mobile-filter-toggle.is-open,
+      .mobile-filter-toggle.has-filters {
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+        background: rgba(249, 255, 3, 0.08);
+        box-shadow: 0 0 16px rgba(249, 255, 3, 0.2);
+      }
+
+      .filter-active-dot {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--color-accent);
+        display: none;
+      }
+
+      .mobile-filter-toggle.has-filters .filter-active-dot {
+        display: block;
+      }
+
+      /* Filtros ocultos por defecto en mobile, se abren desde el botón circular */
+      .filters-toolbar {
+        display: none;
+        margin-top: 6px;
+        margin-bottom: 22px;
+        padding: 14px;
+      }
+
+      .filters-toolbar.is-open {
+        display: flex;
+        animation: fadeSlideDown 0.28s var(--ease-out-expo);
+      }
+
+      .brands-scroll-container {
+        padding: 8px 16px 16px;
+        scroll-behavior: smooth;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- Indicador de progreso de scroll (solo mobile) -->
+  <div class="mobile-scroll-progress" id="mobileScrollProgress" aria-hidden="true"></div>
 
   <!-- ========================================================================
        NAVEGACIÓN SUPERIOR FLOTANTE CON GLASSMORPHISM
@@ -3038,7 +3253,15 @@
         </div>
       </div>
 
-      <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Indicadores de vehículos destacados"></div>
+      <div class="carousel-bottom-nav">
+        <button type="button" class="carousel-btn carousel-btn-mobile" id="prevFeaturedBtnMobile" aria-label="Vehículo anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Indicadores de vehículos destacados"></div>
+        <button type="button" class="carousel-btn carousel-btn-mobile" id="nextFeaturedBtnMobile" aria-label="Vehículo siguiente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
     </section>
 
     <!-- SECCIÓN 4: CATÁLOGO DE VEHÍCULOS -->
@@ -3061,13 +3284,28 @@
               type="text"
               id="catalogSearchInput"
               class="search-input"
-              placeholder="Buscar por marca, modelo o versión (ej. Porsche 911, BMW M4, Ferrari...)"
+              placeholder="Buscar marca o modelo..."
               aria-label="Buscar vehículos"
             />
             <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Limpiar búsqueda">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
           </div>
+          <button
+            type="button"
+            id="mobileFilterToggleBtn"
+            class="mobile-filter-toggle"
+            aria-label="Abrir filtros"
+            aria-expanded="false"
+            aria-controls="filtersToolbar"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+              <line x1="10" y1="17" x2="14" y2="17"></line>
+            </svg>
+            <span class="filter-active-dot" id="mobileFilterDot" aria-hidden="true"></span>
+          </button>
         </div>
 
         <!-- Tabs Circulares de Marcas -->
@@ -3076,7 +3314,7 @@
         </div>
 
         <!-- Filtros Adicionales y Ordenamiento -->
-        <div class="filters-toolbar reveal">
+        <div class="filters-toolbar reveal" id="filtersToolbar">
           <div class="filters-grid">
             <select id="filterType" class="filter-select" aria-label="Filtrar por tipo de vehículo">
               <option value="all">Tipo: Todos</option>
@@ -4263,6 +4501,8 @@
         this.viewport = document.getElementById('coverflowViewport');
         this.prevBtn = document.getElementById('prevFeaturedBtn');
         this.nextBtn = document.getElementById('nextFeaturedBtn');
+        this.prevBtnMobile = document.getElementById('prevFeaturedBtnMobile');
+        this.nextBtnMobile = document.getElementById('nextFeaturedBtnMobile');
 
         this.init();
       }
@@ -4317,7 +4557,7 @@
         const dots = this.dotsContainer.querySelectorAll('.carousel-dot');
         const total = this.items.length;
         const isMobile = window.innerWidth < 768;
-        const xOffsetBase = isMobile ? 165 : 310;
+        const xOffsetBase = isMobile ? 132 : 310;
 
         cards.forEach((card, index) => {
           let offset = index - this.currentIndex;
@@ -4382,6 +4622,8 @@
       bindEvents() {
         this.prevBtn.addEventListener('click', () => this.prev());
         this.nextBtn.addEventListener('click', () => this.next());
+        if (this.prevBtnMobile) this.prevBtnMobile.addEventListener('click', () => this.prev());
+        if (this.nextBtnMobile) this.nextBtnMobile.addEventListener('click', () => this.next());
 
         this.viewport.addEventListener('mouseenter', () => { this.isPaused = true; });
         this.viewport.addEventListener('mouseleave', () => { this.isPaused = false; });
@@ -4463,6 +4705,8 @@
         this.grid = document.getElementById('vehiclesGrid');
         this.loadMoreWrap = document.getElementById('loadMoreWrap');
         this.loadMoreBtn = document.getElementById('loadMoreBtn');
+        this.filtersToolbar = document.getElementById('filtersToolbar');
+        this.mobileFilterToggleBtn = document.getElementById('mobileFilterToggleBtn');
       }
 
       renderBrandTabs() {
@@ -4485,11 +4729,24 @@
       setBrandFilter(brandId) {
         this.state.brand = brandId;
         this.visibleCount = 8;
+        let activeTabEl = null;
         this.brandTabsContainer.querySelectorAll('.brand-tab').forEach(tab => {
           const isActive = tab.dataset.brand === brandId;
           tab.classList.toggle('active', isActive);
           tab.setAttribute('aria-selected', isActive);
+          if (isActive) activeTabEl = tab;
         });
+
+        // Solo mobile: centrar el tab seleccionado para que el siguiente a la derecha quede siempre visible
+        if (activeTabEl && window.innerWidth < 768) {
+          const container = this.brandTabsContainer;
+          const targetScrollLeft = activeTabEl.offsetLeft - (container.clientWidth / 2) + (activeTabEl.offsetWidth / 2);
+          container.scrollTo({
+            left: Math.max(0, targetScrollLeft),
+            behavior: 'smooth'
+          });
+        }
+
         this.applyFilters();
       }
 
@@ -4538,7 +4795,11 @@
           filtered.sort((a, b) => b.year - a.year);
         }
 
-        this.resetFiltersBtn.classList.toggle('hidden', !this.hasActiveFilters());
+        const activeFilters = this.hasActiveFilters();
+        this.resetFiltersBtn.classList.toggle('hidden', !activeFilters);
+        if (this.mobileFilterToggleBtn) {
+          this.mobileFilterToggleBtn.classList.toggle('has-filters', activeFilters);
+        }
         this.renderGrid(filtered);
       }
 
@@ -4606,6 +4867,25 @@
 
         this.grid.innerHTML = slice.map(car => this.createCardHTML(car)).join('');
         this.loadMoreWrap.classList.toggle('hidden', slice.length >= total);
+
+        // Efecto de aparición al hacer scroll en cards (solo mobile)
+        if (window.innerWidth < 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const cards = this.grid.querySelectorAll('.vehicle-card');
+          const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                cardObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08 });
+
+          cards.forEach((card, idx) => {
+            card.classList.add('mobile-card-reveal');
+            card.style.transitionDelay = `${(idx % 2) * 70}ms`;
+            cardObserver.observe(card);
+          });
+        }
       }
 
       resetAll() {
@@ -4670,6 +4950,14 @@
         });
 
         this.resetFiltersBtn.addEventListener('click', () => this.resetAll());
+
+        if (this.mobileFilterToggleBtn && this.filtersToolbar) {
+          this.mobileFilterToggleBtn.addEventListener('click', () => {
+            const isOpen = this.filtersToolbar.classList.toggle('is-open');
+            this.mobileFilterToggleBtn.classList.toggle('is-open', isOpen);
+            this.mobileFilterToggleBtn.setAttribute('aria-expanded', isOpen);
+          });
+        }
 
         this.loadMoreBtn.addEventListener('click', () => {
           this.visibleCount += this.stepCount;
@@ -5352,6 +5640,27 @@
       }, { threshold: 0.12 });
 
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Barra de progreso de scroll superior (solo mobile)
+      const mobileScrollProgress = document.getElementById('mobileScrollProgress');
+      if (mobileScrollProgress) {
+        let scrollTicking = false;
+        const updateMobileScrollBar = () => {
+          if (window.innerWidth < 768) {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+            mobileScrollProgress.style.width = `${pct.toFixed(1)}%`;
+          }
+          scrollTicking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (!scrollTicking) {
+            window.requestAnimationFrame(updateMobileScrollBar);
+            scrollTicking = true;
+          }
+        }, { passive: true });
+      }
 
       // Parallax suave en Cinematic Brand Story
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
