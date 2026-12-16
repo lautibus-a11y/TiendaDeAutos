@@ -2802,48 +2802,77 @@
     }
 
     @media (max-width: 991px) {
-      /* Cabecera mobile: sin botón Contacto arriba */
+      /* Cabecera mobile: sin botón Contacto arriba + ocultar al scrollear hacia abajo */
       .nav-contact-btn {
         display: none;
+      }
+
+      .navbar {
+        transition: transform 0.35s var(--ease-out-expo), opacity 0.25s ease, background-color 0.3s ease, border-color 0.3s ease;
+      }
+
+      .navbar.navbar--hidden {
+        transform: translate(-50%, calc(-100% - 28px));
+        opacity: 0;
+        pointer-events: none;
       }
     }
 
     @media (max-width: 767px) {
-      /* Barra de progreso de scroll y efecto reveal mejorado solo en mobile */
+      /* Smooth scroll nativo sin saltos (evita contenedor de scroll anidado en iOS/Android) */
+      html, body {
+        overflow-x: clip;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: auto;
+      }
+
+      /* Full width: reducir márgenes laterales en mobile */
+      .container {
+        padding: 0 10px;
+      }
+
+      .navbar {
+        width: calc(100% - 16px);
+        padding: 0 16px;
+      }
+
+      /* Barra de progreso de scroll GPU (sin reflow) */
       .mobile-scroll-progress {
         display: block;
         position: fixed;
         top: 0;
         left: 0;
         height: 3px;
-        width: 0%;
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        will-change: transform;
         z-index: 2000;
         background: var(--color-accent);
         box-shadow: 0 0 12px var(--color-accent-glow);
         pointer-events: none;
-        transition: width 0.08s linear;
       }
 
       .reveal {
-        transform: translateY(28px) scale(0.985);
+        transform: translateY(18px);
       }
 
       .reveal.is-visible {
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
 
       .vehicle-card.mobile-card-reveal {
         opacity: 0;
-        transform: translateY(22px) scale(0.97);
-        transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo), border-color var(--transition-fast);
+        transform: translateY(14px);
+        transition: opacity 0.42s var(--ease-out-expo), transform 0.42s var(--ease-out-expo), border-color var(--transition-fast);
       }
 
       .vehicle-card.mobile-card-reveal.is-visible {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
 
-      /* Curaduría Automotriz (Carrusel 3D): flechas abajo + mejores espaciados */
+      /* Vehículos Destacados (Carrusel 3D): flechas abajo + cards más amplias */
       .featured-section {
         padding: 64px 0 72px;
       }
@@ -2859,18 +2888,18 @@
       }
 
       .coverflow-viewport {
-        height: 415px;
+        height: 430px;
         perspective: 1100px;
       }
 
       .coverflow-card {
-        width: 78%;
-        max-width: 315px;
-        height: 388px;
+        width: 88%;
+        max-width: 360px;
+        height: 400px;
       }
 
       .coverflow-img-wrap {
-        height: 215px;
+        height: 225px;
       }
 
       .coverflow-body {
@@ -2879,11 +2908,11 @@
       }
 
       .coverflow-model {
-        font-size: 1.18rem;
+        font-size: 1.2rem;
       }
 
       .coverflow-price {
-        font-size: 1.15rem;
+        font-size: 1.18rem;
       }
 
       .carousel-bottom-nav {
@@ -2892,7 +2921,7 @@
         justify-content: center;
         gap: 18px;
         margin-top: 20px;
-        padding: 0 20px;
+        padding: 0 12px;
       }
 
       .carousel-bottom-nav .carousel-dots {
@@ -2906,17 +2935,21 @@
         flex-shrink: 0;
       }
 
-      /* Catálogo mobile: buscador más corto + botón circular de filtros hamburguesa */
+      /* Catálogo mobile: sin subtítulo extra, buscador sin zoom iOS (16px) + botón circular filtros */
       .catalog-section {
-        padding: 64px 0 84px;
+        padding: 60px 0 80px;
+      }
+
+      .catalog-section .section-subtitle {
+        display: none;
       }
 
       .search-bar-wrapper {
         display: flex;
         align-items: center;
         gap: 10px;
-        max-width: 92%;
-        margin: 24px auto 20px;
+        max-width: 100%;
+        margin: 20px 0 18px;
       }
 
       .search-input-box {
@@ -2933,8 +2966,11 @@
         margin-right: 10px;
       }
 
-      .search-input {
-        font-size: 0.86rem;
+      /* 16px evita el auto-zoom de Safari iOS al tocar el buscador o filtros */
+      .search-input,
+      .filter-select,
+      .form-control {
+        font-size: 16px;
       }
 
       .mobile-filter-toggle {
@@ -2979,8 +3015,8 @@
       .filters-toolbar {
         display: none;
         margin-top: 6px;
-        margin-bottom: 22px;
-        padding: 14px;
+        margin-bottom: 20px;
+        padding: 12px;
       }
 
       .filters-toolbar.is-open {
@@ -2989,8 +3025,42 @@
       }
 
       .brands-scroll-container {
-        padding: 8px 16px 16px;
+        padding: 8px 4px 16px;
         scroll-behavior: smooth;
+      }
+
+      .vehicles-grid {
+        gap: 10px;
+      }
+
+      /* Vista detalle del vehículo: fotografía principal grande full-bleed en mobile */
+      .vehicle-page {
+        padding-top: 92px;
+      }
+
+      .gallery-container {
+        padding: 0;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+      }
+
+      .main-photo-stage {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        border-radius: 0;
+        aspect-ratio: 4 / 3;
+        min-height: 310px;
+      }
+
+      .thumbnails-strip {
+        padding: 12px 4px 0;
+      }
+
+      .purchase-panel,
+      .contact-card,
+      .location-info-card {
+        padding: 20px 14px;
       }
     }
   </style>
@@ -3232,7 +3302,7 @@
       <div class="container">
         <div class="section-header-flex reveal">
           <div>
-            <div class="eyebrow">Curaduría Automotriz</div>
+            <div class="eyebrow">Vehículos Destacados</div>
             <h2 class="section-title">SELECCIÓN EXCLUSIVA</h2>
             <p class="section-subtitle">Vehículos seleccionados para quienes buscan algo diferente.</p>
           </div>
@@ -5305,10 +5375,34 @@
           });
         });
 
-        // Efecto navbar al scrollear
+        // Efecto navbar al scrollear (+ autohide al bajar solo en mobile)
         const navbar = document.getElementById('navbar');
+        let lastScrollY = window.scrollY;
+        let navTicking = false;
         window.addEventListener('scroll', () => {
-          navbar.classList.toggle('scrolled', window.scrollY > 40);
+          if (!navTicking) {
+            window.requestAnimationFrame(() => {
+              const currentY = window.scrollY;
+              navbar.classList.toggle('scrolled', currentY > 40);
+
+              if (window.innerWidth < 992) {
+                const isMenuOpen = mobileDrawer.classList.contains('open');
+                if (currentY <= 80 || isMenuOpen) {
+                  navbar.classList.remove('navbar--hidden');
+                } else if (currentY - lastScrollY > 6) {
+                  navbar.classList.add('navbar--hidden');
+                } else if (lastScrollY - currentY > 6) {
+                  navbar.classList.remove('navbar--hidden');
+                }
+              } else {
+                navbar.classList.remove('navbar--hidden');
+              }
+
+              lastScrollY = Math.max(0, currentY);
+              navTicking = false;
+            });
+            navTicking = true;
+          }
         }, { passive: true });
       }
     };
@@ -5520,10 +5614,11 @@
           }
         }, { passive: true });
 
-        // Parallax sutil en la fotografía activa al hacer scroll
+        // Parallax sutil en la fotografía activa al hacer scroll (solo escritorio para evitar saltos en mobile)
         if (!this.prefersReducedMotion) {
           let ticking = false;
           window.addEventListener('scroll', () => {
+            if (window.innerWidth < 768) return;
             if (!ticking) {
               window.requestAnimationFrame(() => {
                 const rect = this.mediaStage.getBoundingClientRect();
@@ -5641,7 +5736,7 @@
 
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-      // Barra de progreso de scroll superior (solo mobile)
+      // Barra de progreso de scroll superior GPU (solo mobile)
       const mobileScrollProgress = document.getElementById('mobileScrollProgress');
       if (mobileScrollProgress) {
         let scrollTicking = false;
@@ -5649,8 +5744,8 @@
           if (window.innerWidth < 768) {
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-            mobileScrollProgress.style.width = `${pct.toFixed(1)}%`;
+            const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+            mobileScrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
           }
           scrollTicking = false;
         };
@@ -5662,7 +5757,7 @@
         }, { passive: true });
       }
 
-      // Parallax suave en Cinematic Brand Story
+      // Parallax suave en Cinematic Brand Story (solo escritorio para scroll fluido en mobile)
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const storySection = document.getElementById('cinematicStory');
       const storyMedia = document.getElementById('cinematicStoryMedia');
@@ -5670,6 +5765,7 @@
       if (!prefersReducedMotion && storySection && storyMedia) {
         let ticking = false;
         window.addEventListener('scroll', () => {
+          if (window.innerWidth < 768) return;
           if (!ticking) {
             window.requestAnimationFrame(() => {
               const rect = storySection.getBoundingClientRect();
