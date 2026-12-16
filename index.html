@@ -1006,10 +1006,22 @@
     }
 
     .brand-circle img {
-      width: 82%;
-      height: 82%;
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      min-height: 54px;
       object-fit: contain;
+      display: block;
       transition: transform var(--transition-fast), filter var(--transition-fast);
+    }
+
+    @media (min-width: 768px) {
+      .brand-circle img {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        min-height: 60px;
+      }
     }
 
     .brand-tab:hover .brand-circle img,
@@ -4462,9 +4474,9 @@
             role="tab"
             aria-selected="${this.state.brand === brand.id}"
           >
-            <div class="brand-circle">
-              ${brand.logo ? `<img src="${brand.logo}" alt="${brand.name}" loading="lazy" />` : brand.svg}
-            </div>
+            <span class="brand-circle">
+              ${brand.logo ? `<img src="${brand.logo}" alt="${brand.name}" width="60" height="60" decoding="async" />` : brand.svg}
+            </span>
             <span class="brand-label">${brand.name}</span>
           </button>
         `).join('');
@@ -5265,7 +5277,7 @@
             ${list.map(brand => `
               <button type="button" class="logo-marquee-card" data-brand-marquee="${brand.id}" aria-label="Ver vehículos ${brand.name}">
                 <span class="logo-marquee-icon">
-                  ${brand.logo ? `<img src="${brand.logo}" alt="${brand.name}" loading="lazy" />` : brand.svg}
+                  ${brand.logo ? `<img src="${brand.logo}" alt="${brand.name}" width="44" height="44" decoding="async" />` : brand.svg}
                 </span>
                 <span class="logo-marquee-name">${brand.name}</span>
               </button>
