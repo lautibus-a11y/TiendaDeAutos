@@ -1,0 +1,5426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="APEX MOTORS — Concesionaria de automóviles de lujo, deportivos y alta gama. Descubrí nuestra selección exclusiva." />
+  <title>APEX MOTORS | High-End Automotive & Luxury Dealership</title>
+
+  <!-- Tipografías Google Fonts: Manrope (Títulos) & Inter (UI / Textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES.CSS — DESIGN SYSTEM TOKENS (DARK LUXURY & ELECTRIC YELLOW)
+       ========================================================================== */
+    :root {
+      /* Paleta de Colores Exacta */
+      --color-accent: #F9FF03;
+      --color-accent-hover: #e5eb00;
+      --color-accent-glow: rgba(249, 255, 3, 0.25);
+      --color-bg-main: #111111;
+      --color-bg-card: #1D1D1D;
+      --color-bg-card-hover: #242424;
+      --color-bg-deep: #090909;
+      --color-white: #FFFFFF;
+      --color-text-secondary: #A5A5A5;
+      --color-text-muted: #6E6E6E;
+
+      /* Glassmorphism & Superficies */
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-bg-strong: rgba(17, 17, 17, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-hover: rgba(255, 255, 255, 0.18);
+      --glass-blur: blur(20px);
+
+      /* Tipografía */
+      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radios Moderados (Sofisticados, sin exagerar) */
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+
+      /* Sombras */
+      --shadow-deep: 0 24px 48px -12px rgba(0, 0, 0, 0.75);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-accent: 0 8px 24px rgba(249, 255, 3, 0.22);
+
+      /* Transiciones */
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: 0.2s var(--ease-out-expo);
+      --transition-smooth: 0.45s var(--ease-out-expo);
+
+      /* Layout */
+      --container-max: 1360px;
+      --header-height: 76px;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL.CSS — RESET, TIPOGRAFÍA Y UTILIDADES BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-bg-deep);
+      color: var(--color-white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--color-bg-deep);
+      color: var(--color-white);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    img, video, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 40px;
+      }
+    }
+
+    /* Jerarquía Tipográfica */
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--color-white);
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      color: var(--color-text-secondary);
+      font-weight: 400;
+      margin-top: 8px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background-color: var(--color-accent);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       3. COMPONENTS.CSS — BOTONES, NAVBAR GLASSMORPHISM, NOTIFICACIONES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-bg-deep);
+      box-shadow: var(--shadow-accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(249, 255, 3, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-glass {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border-hover);
+      color: var(--color-white);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    /* Botón Circular Electric Yellow (Referencia Principal) */
+    .btn-circle-accent {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      color: var(--color-bg-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-fast), background-color var(--transition-fast);
+      box-shadow: 0 6px 18px rgba(249, 255, 3, 0.25);
+    }
+
+    .btn-circle-accent svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--color-bg-deep);
+      stroke-width: 2.4;
+      transition: transform var(--transition-smooth);
+    }
+
+    /* Navbar Superior Flotante con Glassmorphism */
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: var(--container-max);
+      height: var(--header-height);
+      z-index: 1000;
+      background: var(--glass-bg-strong);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-deep);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .navbar {
+        width: calc(100% - 48px);
+        padding: 0 32px;
+      }
+    }
+
+    .navbar.scrolled {
+      background: rgba(9, 9, 9, 0.92);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      color: var(--color-white);
+    }
+
+    .brand-logo span {
+      color: var(--color-accent);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 32px;
+    }
+
+    @media (min-width: 992px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--color-white);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-accent);
+      transition: width var(--transition-smooth);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-contact-btn {
+      padding: 10px 18px;
+      font-size: 0.78rem;
+      min-height: 40px;
+    }
+
+    .mobile-menu-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--color-white);
+    }
+
+    @media (min-width: 992px) {
+      .mobile-menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Drawer Mobile Menu */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 9, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer .nav-link {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-white);
+    }
+
+    /* Toast Notification (Reemplazo elegante para alert) */
+    .toast-container {
+      position: fixed;
+      bottom: 96px;
+      right: 24px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    /* Botón Flotante de WhatsApp (Electric Yellow) */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1500;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      color: var(--color-bg-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(249, 255, 3, 0.32), 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .whatsapp-float:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 14px 34px rgba(249, 255, 3, 0.45), 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .whatsapp-float:active {
+      transform: scale(0.98);
+    }
+
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: var(--color-bg-deep);
+    }
+
+    .toast {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-accent);
+      color: var(--color-white);
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-deep);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.35s var(--ease-out-expo);
+      pointer-events: auto;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       4. HOME.CSS — HERO, MARQUESINA INFINITA, CARRUSEL 3D, CATÁLOGO, NOSOTROS
+       ========================================================================== */
+
+    /* SECCIÓN 1: VIDEO HERO CINEMATOGRÁFICO */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 640px;
+      max-height: 1080px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background-color: var(--color-bg-deep);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.08) saturate(1.05);
+    }
+
+    /* Overlays cinematográficos para profundidad y legibilidad */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 75% 35%, rgba(17, 17, 17, 0.15) 0%, rgba(9, 9, 9, 0.78) 100%),
+        linear-gradient(180deg, rgba(9, 9, 9, 0.65) 0%, rgba(9, 9, 9, 0.15) 45%, rgba(9, 9, 9, 0.98) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding-bottom: clamp(48px, 8vh, 96px);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 780px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.75rem);
+      color: var(--color-white);
+      text-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-title span {
+      color: var(--color-accent);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 540px;
+      font-weight: 400;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .hero-cta-group .btn {
+      flex: 1 1 auto;
+    }
+
+    @media (min-width: 540px) {
+      .hero-cta-group .btn {
+        flex: 0 0 auto;
+      }
+    }
+
+    /* SECCIÓN 2: MARQUESINA INFINITA */
+    .marquee-section {
+      background: rgba(9, 9, 9, 0.72);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      color: var(--color-white);
+      padding: 18px 0;
+      overflow: hidden;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      position: relative;
+      z-index: 4;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-section:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding-right: 36px;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      white-space: nowrap;
+    }
+
+    .marquee-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .marquee-icon-box svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--color-accent);
+    }
+
+    .marquee-separator {
+      width: 8px;
+      height: 8px;
+      background-color: var(--color-accent);
+      opacity: 0.85;
+      transform: rotate(45deg);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* SECCIÓN 3: VEHÍCULOS DESTACADOS — CARRUSEL 3D COVERFLOW */
+    .featured-section {
+      padding: 88px 0;
+      background: radial-gradient(circle at 50% 45%, #1A1A1A 0%, var(--color-bg-deep) 75%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-header-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header-flex {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .carousel-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border-hover);
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    .carousel-btn:hover {
+      background: var(--color-accent);
+      color: var(--color-bg-deep);
+      border-color: var(--color-accent);
+    }
+
+    .coverflow-viewport {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .coverflow-viewport {
+        height: 510px;
+      }
+    }
+
+    .coverflow-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coverflow-card {
+      position: absolute;
+      width: 84%;
+      max-width: 440px;
+      height: 430px;
+      background: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.65s var(--ease-out-expo), opacity 0.65s var(--ease-out-expo), border-color 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-deep);
+    }
+
+    @media (min-width: 768px) {
+      .coverflow-card {
+        width: 460px;
+        max-width: 460px;
+        height: 470px;
+      }
+    }
+
+    .coverflow-card.is-center {
+      border-color: rgba(249, 255, 3, 0.55);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(249, 255, 3, 0.25);
+      z-index: 10;
+    }
+
+    .coverflow-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 255px;
+      overflow: hidden;
+      background: #141414;
+    }
+
+    @media (min-width: 768px) {
+      .coverflow-img-wrap {
+        height: 285px;
+      }
+    }
+
+    .coverflow-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, var(--color-bg-card) 100%);
+    }
+
+    .coverflow-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+
+    .coverflow-card.is-center:hover .coverflow-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .coverflow-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      background: rgba(9, 9, 9, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border-hover);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .coverflow-body {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--color-bg-card);
+    }
+
+    .coverflow-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .coverflow-brand {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .coverflow-model {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-top: 2px;
+    }
+
+    .coverflow-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .coverflow-price {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--color-white);
+    }
+
+    .coverflow-year {
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      border-radius: var(--radius-pill);
+      background: var(--color-accent);
+    }
+
+    /* SECCIÓN 4: CATÁLOGO DE VEHÍCULOS (INSPIRACIÓN APP AUTOMOTRIZ DARK LUXURY) */
+    .catalog-section {
+      padding: 88px 0 110px;
+      background-color: var(--color-bg-deep);
+      position: relative;
+    }
+
+    /* Barra de Búsqueda Glassmorphism */
+    .search-bar-wrapper {
+      position: relative;
+      margin-top: 32px;
+      margin-bottom: 28px;
+    }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      background: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 6px 18px;
+      height: 58px;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .search-input-box:focus-within {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(249, 255, 3, 0.12);
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      stroke: var(--color-text-secondary);
+      margin-right: 14px;
+      flex-shrink: 0;
+      transition: stroke var(--transition-fast);
+    }
+
+    .search-input-box:focus-within .search-icon {
+      stroke: var(--color-accent);
+    }
+
+    .search-input {
+      width: 100%;
+      font-size: 0.95rem;
+      color: var(--color-white);
+    }
+
+    .search-input::placeholder {
+      color: var(--color-text-secondary);
+    }
+
+    .search-clear-btn {
+      color: var(--color-text-secondary);
+      padding: 6px;
+      display: none;
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+
+    /* TABS CIRCULARES DE MARCAS (Referencia Principal) */
+    .brands-scroll-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 8px 4px 18px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .brands-scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .brands-scroll-container {
+        gap: 22px;
+      }
+    }
+
+    .brand-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      cursor: pointer;
+      transition: transform var(--transition-fast);
+    }
+
+    .brand-tab:hover {
+      transform: translateY(-3px);
+    }
+
+    .brand-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background-color: var(--color-bg-card);
+      border: 1.5px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .brand-circle {
+        width: 74px;
+        height: 74px;
+      }
+    }
+
+    .brand-circle svg {
+      width: 30px;
+      height: 30px;
+      fill: none;
+      stroke: var(--color-white);
+      transition: all var(--transition-fast);
+    }
+
+    .brand-circle img {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+      transition: transform var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .brand-tab:hover .brand-circle img,
+    .brand-tab.active .brand-circle img {
+      transform: scale(1.08);
+    }
+
+    .brand-tab.active .brand-circle {
+      border-color: var(--color-accent);
+      background-color: rgba(249, 255, 3, 0.08);
+      box-shadow: 0 0 22px rgba(249, 255, 3, 0.25);
+    }
+
+    .brand-tab.active .brand-circle svg {
+      stroke: var(--color-accent);
+    }
+
+    .brand-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .brand-tab.active .brand-label {
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    /* Filtros Adicionales y Ordenamiento */
+    .filters-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
+      margin-bottom: 32px;
+      padding: 16px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .filters-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .filter-select {
+      width: 100%;
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--color-white);
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F9FF03' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 30px;
+    }
+
+    .filter-select:focus, .filter-select:hover {
+      border-color: var(--color-accent);
+    }
+
+    .filter-select option {
+      background-color: var(--color-bg-main);
+      color: var(--color-white);
+    }
+
+    .catalog-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--color-text-secondary);
+      padding-top: 4px;
+    }
+
+    .reset-filters-btn {
+      color: var(--color-accent);
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reset-filters-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* GRILLA DE VEHÍCULOS — EXACTAMENTE 2 COLUMNAS EN MÓVIL */
+    .vehicles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .vehicles-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .vehicles-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 26px;
+      }
+    }
+
+    /* CARD DE VEHÍCULO (ESTÉTICA DE REFERENCIA) */
+    .vehicle-card {
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth), background-color var(--transition-fast);
+      position: relative;
+    }
+
+    .vehicle-card:hover {
+      transform: translateY(-6px);
+      background-color: var(--color-bg-card-hover);
+      border-color: rgba(249, 255, 3, 0.45);
+      box-shadow: var(--shadow-card);
+    }
+
+    .vehicle-card:hover .btn-circle-accent {
+      transform: scale(1.1) rotate(12deg);
+      box-shadow: 0 8px 24px rgba(249, 255, 3, 0.45);
+    }
+
+    .vehicle-card:hover .card-image-wrap img {
+      transform: scale(1.06);
+    }
+
+    .card-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background: linear-gradient(180deg, #161616 0%, var(--color-bg-card) 100%);
+      overflow: hidden;
+    }
+
+    /* Integración visual sin marcos blancos */
+    .card-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(29,29,29,0) 60%, var(--color-bg-card) 100%);
+      pointer-events: none;
+    }
+
+    .card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(9, 9, 9, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-white);
+    }
+
+    .card-content {
+      padding: 12px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    @media (min-width: 768px) {
+      .card-content {
+        padding: 16px 20px 20px;
+        gap: 14px;
+      }
+    }
+
+    .card-brand {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-white);
+      line-height: 1.25;
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .card-title {
+        font-size: 1.15rem;
+      }
+    }
+
+    .card-specs-mini {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--color-text-secondary);
+    }
+
+    @media (min-width: 768px) {
+      .card-specs-mini {
+        font-size: 0.78rem;
+        gap: 8px;
+      }
+    }
+
+    .spec-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+    }
+
+    .card-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .card-price-label {
+      font-size: 0.65rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-price {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--color-white);
+      line-height: 1.1;
+    }
+
+    @media (min-width: 768px) {
+      .card-price {
+        font-size: 1.28rem;
+      }
+    }
+
+    /* Botón circular en cards adaptado a mobile 2-col y desktop */
+    .vehicle-card .btn-circle-accent {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+    }
+
+    .vehicle-card .btn-circle-accent svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .vehicle-card .btn-circle-accent {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+      }
+      .vehicle-card .btn-circle-accent svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    /* Estado Vacío */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--color-bg-card);
+      border: 1px dashed var(--glass-border-hover);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 44px;
+    }
+
+    /* SECCIÓN ABOUT US — BRAND EXPERIENCE (CINEMATIC STORY + ANIMATED STATS) */
+    .about-experience-section {
+      background-color: var(--color-bg-deep);
+      border-top: 1px solid var(--glass-border);
+      position: relative;
+    }
+
+    /* Bloque 01: Cinematic Brand Story */
+    .cinematic-story {
+      position: relative;
+      width: 100%;
+      min-height: 600px;
+      height: 78vh;
+      max-height: 860px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: var(--color-bg-deep);
+    }
+
+    .cinematic-story-media {
+      position: absolute;
+      inset: -12% 0;
+      width: 100%;
+      height: 124%;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .cinematic-story-media img,
+    .cinematic-story-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.06) brightness(0.88);
+    }
+
+    .cinematic-story-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(90deg, rgba(9, 9, 9, 0.92) 0%, rgba(9, 9, 9, 0.65) 52%, rgba(9, 9, 9, 0.25) 100%),
+        linear-gradient(180deg, rgba(9, 9, 9, 0.85) 0%, rgba(9, 9, 9, 0.1) 45%, rgba(17, 17, 17, 1) 100%);
+    }
+
+    .cinematic-story-container {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+    }
+
+    .cinematic-story-card {
+      max-width: 720px;
+      background: rgba(17, 17, 17, 0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-deep);
+    }
+
+    @media (min-width: 768px) {
+      .cinematic-story-card {
+        padding: 48px 52px;
+      }
+    }
+
+    .cinematic-story-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3.8vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--color-white);
+      text-transform: uppercase;
+    }
+
+    .cinematic-story-text {
+      margin-top: 18px;
+      font-size: clamp(0.95rem, 1.35vw, 1.1rem);
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 580px;
+    }
+
+    .cinematic-story-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Bloque 02: Animated Statistics */
+    .animated-stats-block {
+      background-color: var(--color-bg-main);
+      padding: 64px 0 80px;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      position: relative;
+    }
+
+    .stats-glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 992px) {
+      .stats-glass-panel {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 44px 24px;
+        gap: 0;
+      }
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 16px;
+      position: relative;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+
+    .stat-box.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Separadores verticales sutiles en desktop */
+    @media (min-width: 992px) {
+      .stat-box:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 15%;
+        height: 70%;
+        width: 1px;
+        background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+      }
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--color-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-desc {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-white);
+      letter-spacing: 0.01em;
+    }
+
+    /* BLOQUE 02.5: INFINITE DUAL-ROW BRAND LOGO CAROUSEL */
+    .brands-marquee-block {
+      background-color: var(--color-bg-deep);
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--glass-border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .brands-marquee-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .brands-marquee-header .eyebrow {
+      margin-bottom: 0;
+    }
+
+    .brands-marquee-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    .logo-marquee-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .logo-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .logo-marquee-track--left {
+      animation: logoMarqueeLeft 30s linear infinite;
+    }
+
+    .logo-marquee-track--right {
+      animation: logoMarqueeRight 34s linear infinite;
+    }
+
+    .logo-marquee-viewport:hover .logo-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .logo-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-right: 18px;
+    }
+
+    .logo-marquee-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 24px;
+      min-width: 190px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .logo-marquee-card:hover {
+      border-color: var(--color-accent);
+      background: rgba(249, 255, 3, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .logo-marquee-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-marquee-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .logo-marquee-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: var(--color-white);
+    }
+
+    .logo-marquee-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-white);
+      white-space: nowrap;
+    }
+
+    @keyframes logoMarqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes logoMarqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* BLOQUE 03: INTERACTIVE AUTOMOTIVE STORY TIMELINE */
+    .story-timeline-section {
+      padding: 96px 0 110px;
+      background: radial-gradient(circle at 80% 20%, #171717 0%, var(--color-bg-deep) 70%);
+      border-bottom: 1px solid var(--glass-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Navegación Horizontal de la Timeline */
+    .timeline-nav-wrapper {
+      margin: 44px 0 40px;
+      position: relative;
+      overflow-x: auto;
+      padding: 12px 4px 16px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .timeline-nav-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .timeline-track-container {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-width: 540px;
+      padding: 0 12px;
+    }
+
+    .timeline-base-line {
+      position: absolute;
+      top: 19px;
+      left: 36px;
+      right: 36px;
+      height: 2px;
+      background-color: rgba(255, 255, 255, 0.12);
+      z-index: 1;
+    }
+
+    .timeline-progress-line {
+      position: absolute;
+      top: 19px;
+      left: 36px;
+      height: 2px;
+      width: 0%;
+      background-color: var(--color-accent);
+      box-shadow: 0 0 14px rgba(249, 255, 3, 0.6);
+      z-index: 2;
+      transition: width 0.65s var(--ease-out-expo);
+    }
+
+    .timeline-node {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      padding: 4px 10px;
+      transition: transform var(--transition-fast);
+    }
+
+    .timeline-node:hover {
+      transform: translateY(-2px);
+    }
+
+    .timeline-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--color-bg-card);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .timeline-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.4);
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .timeline-node.is-passed .timeline-dot {
+      border-color: rgba(249, 255, 3, 0.6);
+    }
+
+    .timeline-node.is-passed .timeline-dot::after {
+      background-color: var(--color-accent);
+    }
+
+    .timeline-node.is-active .timeline-dot {
+      border-color: var(--color-accent);
+      background-color: rgba(249, 255, 3, 0.14);
+      box-shadow: 0 0 22px rgba(249, 255, 3, 0.45);
+      transform: scale(1.16);
+    }
+
+    .timeline-node.is-active .timeline-dot::after {
+      background-color: var(--color-accent);
+      width: 10px;
+      height: 10px;
+    }
+
+    .timeline-node-year {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--color-text-secondary);
+      transition: color 0.3s ease;
+    }
+
+    .timeline-node:hover .timeline-node-year {
+      color: var(--color-white);
+    }
+
+    .timeline-node.is-active .timeline-node-year {
+      color: var(--color-accent);
+      font-weight: 800;
+    }
+
+    /* Escenario Editorial de Cada Etapa (58% Fotografía / 42% Narrativa) */
+    .timeline-stage-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      box-shadow: var(--shadow-deep);
+      position: relative;
+    }
+
+    @media (min-width: 992px) {
+      .timeline-stage-card {
+        grid-template-columns: 1.4fr 1fr;
+        min-height: 490px;
+      }
+    }
+
+    .timeline-media-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: var(--color-bg-deep);
+      overflow: hidden;
+    }
+
+    @media (min-width: 992px) {
+      .timeline-media-stage {
+        aspect-ratio: auto;
+        height: 100%;
+      }
+    }
+
+    .timeline-media-img {
+      position: absolute;
+      inset: -4% 0;
+      width: 100%;
+      height: 108%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.75s var(--ease-out-expo), transform 1.1s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    .timeline-media-img.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .timeline-media-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(9, 9, 9, 0.1) 60%, rgba(29, 29, 29, 0.95) 100%);
+    }
+
+    @media (min-width: 992px) {
+      .timeline-media-overlay {
+        background: linear-gradient(90deg, rgba(9, 9, 9, 0.05) 65%, rgba(29, 29, 29, 0.96) 100%);
+      }
+    }
+
+    .timeline-optional-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 4;
+      background: rgba(9, 9, 9, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border-hover);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .timeline-narrative-panel {
+      padding: 28px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      background: var(--color-bg-card);
+      position: relative;
+      z-index: 4;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-narrative-panel {
+        padding: 40px 44px;
+      }
+    }
+
+    .timeline-step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .timeline-step-counter {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    .timeline-step-counter span {
+      color: var(--color-accent);
+    }
+
+    .timeline-autoplay-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--color-text-secondary);
+    }
+
+    .timeline-pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .timeline-content-animated {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-big-year {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.75rem, 5vw, 4.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--color-accent);
+      transition: opacity 0.45s var(--ease-out-expo), transform 0.45s var(--ease-out-expo);
+    }
+
+    .timeline-stage-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--color-white);
+      text-transform: uppercase;
+      margin-top: 4px;
+      transition: opacity 0.5s var(--ease-out-expo) 0.06s, transform 0.5s var(--ease-out-expo) 0.06s;
+    }
+
+    .timeline-stage-desc {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: var(--color-text-secondary);
+      margin-top: 6px;
+      transition: opacity 0.55s var(--ease-out-expo) 0.12s, transform 0.55s var(--ease-out-expo) 0.12s;
+    }
+
+    .timeline-content-animated.is-switching .timeline-big-year,
+    .timeline-content-animated.is-switching .timeline-stage-title,
+    .timeline-content-animated.is-switching .timeline-stage-desc {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .timeline-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .timeline-arrows-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timeline-keyboard-hint {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-keyboard-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+    }
+
+    .contact-section {
+      padding: 88px 0;
+      background-color: var(--color-bg-deep);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 992px) {
+      .about-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 64px;
+      }
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: var(--color-accent);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--color-text-secondary);
+      margin-top: 4px;
+    }
+
+    .about-visual {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      aspect-ratio: 4 / 3;
+    }
+
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .contact-section {
+      padding: 88px 0;
+      background-color: var(--color-bg-deep);
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .contact-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 992px) {
+      .contact-card {
+        grid-template-columns: 1fr 1.1fr;
+        padding: 48px;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+
+    .form-control {
+      background: var(--color-bg-main);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      color: var(--color-white);
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      border-color: var(--color-accent);
+    }
+
+    /* ==========================================================================
+       SECCIÓN UBICACIÓN, MAPA Y CANALES DIRECTOS
+       ========================================================================== */
+    .location-section {
+      padding: 0 0 96px;
+      background-color: var(--color-bg-deep);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 992px) {
+      .location-grid {
+        grid-template-columns: 1.35fr 0.95fr;
+        gap: 32px;
+      }
+    }
+
+    .map-frame-card {
+      position: relative;
+      min-height: 360px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-deep);
+    }
+
+    @media (min-width: 992px) {
+      .map-frame-card {
+        min-height: 450px;
+      }
+    }
+
+    .map-frame-card iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: 0;
+      filter: grayscale(100%) invert(92%) contrast(94%);
+      opacity: 0.88;
+      transition: opacity 0.35s ease, filter 0.35s ease;
+    }
+
+    .map-frame-card:hover iframe {
+      opacity: 1;
+      filter: grayscale(85%) invert(90%) contrast(98%);
+    }
+
+    .map-floating-badge {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 3;
+      background: rgba(9, 9, 9, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border-hover);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .location-info-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 768px) {
+      .location-info-card {
+        padding: 36px 38px;
+      }
+    }
+
+    .contact-channels-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--color-bg-main);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      transition: border-color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .channel-item:hover {
+      border-color: rgba(249, 255, 3, 0.45);
+      background: rgba(255, 255, 255, 0.03);
+      transform: translateY(-2px);
+    }
+
+    .channel-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .channel-icon-circle {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 50%;
+      background: rgba(249, 255, 3, 0.08);
+      border: 1px solid rgba(249, 255, 3, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+    }
+
+    .channel-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-secondary);
+    }
+
+    .channel-value {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--color-white);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .social-links-block {
+      padding-top: 20px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .social-links-title {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .social-buttons-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .social-btn {
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--color-bg-main);
+      border: 1px solid var(--glass-border);
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+
+    .social-btn:hover {
+      border-color: var(--color-accent);
+      background: rgba(249, 255, 3, 0.1);
+      color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       5. VEHICLE.CSS — PÁGINA INDIVIDUAL DE DETALLES DEL VEHÍCULO
+       ========================================================================== */
+    .vehicle-page {
+      padding-top: calc(var(--header-height) + 36px);
+      padding-bottom: 96px;
+      background-color: var(--color-bg-deep);
+      min-height: 100vh;
+    }
+
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-accent);
+      font-weight: 600;
+      padding: 6px 12px;
+      background: rgba(249, 255, 3, 0.08);
+      border: 1px solid rgba(249, 255, 3, 0.25);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+    }
+
+    .breadcrumb-back:hover {
+      background: var(--color-accent);
+      color: var(--color-bg-deep);
+    }
+
+    .vehicle-detail-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .vehicle-detail-layout {
+        grid-template-columns: 1.45fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    /* Galería de Fotografías */
+    .gallery-container {
+      background: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-container {
+        padding: 20px;
+      }
+    }
+
+    .main-photo-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--color-bg-deep);
+      cursor: zoom-in;
+    }
+
+    .main-photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease-out-expo), opacity 0.25s ease;
+    }
+
+    .main-photo-stage:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(9, 9, 9, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border-hover);
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: all var(--transition-fast);
+    }
+
+    .gallery-nav-btn:hover {
+      background: var(--color-accent);
+      color: var(--color-bg-deep);
+    }
+
+    .gallery-nav-btn.prev { left: 12px; }
+    .gallery-nav-btn.next { right: 12px; }
+
+    .gallery-zoom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(9, 9, 9, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .thumbnails-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .thumbnails-strip {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .thumb-btn {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      transition: all var(--transition-fast);
+    }
+
+    .thumb-btn:hover {
+      opacity: 0.9;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--color-accent);
+      opacity: 1;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Panel Lateral Derecho: Precio, Financiación y Contacto (Estilo Mercado Libre Premium) */
+    .purchase-panel {
+      background: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 1024px) {
+      .purchase-panel {
+        position: sticky;
+        top: calc(var(--header-height) + 24px);
+        padding: 30px;
+      }
+    }
+
+    .condition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--color-text-secondary);
+    }
+
+    .vehicle-detail-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--color-white);
+      margin-top: 6px;
+    }
+
+    .vehicle-detail-version {
+      font-size: 0.92rem;
+      color: var(--color-text-secondary);
+      margin-top: 4px;
+    }
+
+    .detail-price-box {
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+    }
+
+    .detail-price-main {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      font-weight: 800;
+      color: var(--color-white);
+      line-height: 1.1;
+    }
+
+    .financing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    .quick-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .quick-spec-item {
+      background: var(--color-bg-main);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .quick-spec-label {
+      font-size: 0.72rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .quick-spec-value {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-top: 3px;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dealer-info-box {
+      padding-top: 16px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dealer-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--color-bg-deep);
+      border: 1.5px solid var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--color-accent);
+    }
+
+    /* Secciones inferiores de Ficha Técnica y Descripción */
+    .detail-specs-section {
+      margin-top: 28px;
+      background: var(--color-bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .detail-specs-section {
+        padding: 32px;
+      }
+    }
+
+    .specs-table-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .specs-table-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 24px;
+      }
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--color-bg-main);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .spec-row span:first-child {
+      color: var(--color-text-secondary);
+    }
+
+    .spec-row span:last-child {
+      font-weight: 600;
+      color: var(--color-white);
+    }
+
+    .equipment-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .equipment-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .equipment-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .equipment-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    /* Lightbox con Zoom */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(20px);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-img-container {
+      position: relative;
+      max-width: 92vw;
+      max-height: 85vh;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      cursor: zoom-in;
+    }
+
+    .lightbox-img-container.zoomed {
+      cursor: zoom-out;
+    }
+
+    .lightbox-img-container img {
+      max-width: 92vw;
+      max-height: 85vh;
+      object-fit: contain;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .lightbox-img-container.zoomed img {
+      transform: scale(1.75);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--color-bg-card);
+      border: 1px solid var(--glass-border-hover);
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2510;
+    }
+
+    .lightbox-close:hover {
+      background: var(--color-accent);
+      color: var(--color-bg-deep);
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--color-bg-deep);
+      border-top: 1px solid var(--glass-border);
+      padding: 56px 0 32px;
+      color: var(--color-text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      }
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       NAVEGACIÓN SUPERIOR FLOTANTE CON GLASSMORPHISM
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <a href="#inicio" class="brand-logo" data-nav="home">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <polygon points="16,2 30,28 22,28 16,16 10,28 2,28" fill="#F9FF03"/>
+        <polygon points="16,20 20,28 12,28" fill="#FFFFFF"/>
+      </svg>
+      APEX<span>MOTORS</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio" class="nav-link active" data-section="inicio">Inicio</a>
+      <a href="#catalogo" class="nav-link" data-section="catalogo">Catálogo</a>
+      <a href="#destacados" class="nav-link" data-section="destacados">Destacados</a>
+      <a href="#nosotros" class="nav-link" data-section="nosotros">Nosotros</a>
+      <a href="#contacto" class="nav-link" data-section="contacto">Contacto</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#contacto" class="btn btn-primary nav-contact-btn" data-section="contacto">Contacto</a>
+      <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú Móvil Fullscreen -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#inicio" class="nav-link mobile-nav-item" data-section="inicio">Inicio</a>
+    <a href="#catalogo" class="nav-link mobile-nav-item" data-section="catalogo">Catálogo</a>
+    <a href="#destacados" class="nav-link mobile-nav-item" data-section="destacados">Destacados</a>
+    <a href="#nosotros" class="nav-link mobile-nav-item" data-section="nosotros">Nosotros</a>
+    <a href="#contacto" class="nav-link mobile-nav-item" data-section="contacto">Contacto</a>
+    <a href="#contacto" class="btn btn-primary mobile-nav-item" data-section="contacto">Agendar Visita</a>
+  </div>
+
+  <!-- ========================================================================
+       VISTA 1: PÁGINA PRINCIPAL (HOME)
+       ======================================================================== -->
+  <main id="homeView">
+
+    <!-- SECCIÓN 1: VIDEO HERO -->
+    <section class="hero-section" id="inicio">
+      <div class="hero-media">
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          playsinline
+          loop
+          poster="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85"
+        >
+          <source src="Assets/Hero/Video%20Hero.mp4" type="video/mp4" />
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-black-sports-car-driving-on-the-highway-at-night-40033-large.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <div class="hero-grid">
+          <div class="eyebrow">Colección Automotriz Exclusiva</div>
+          <h1 class="display-title hero-title">
+            INGENIERÍA PURA.<br /><span>LUJO SIN LÍMITES.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Vehículos deportivos y de alta gama seleccionados con certificación internacional y entrega inmediata.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalogo" class="btn btn-primary" id="heroCatalogBtn">
+              BUSCÁ TU COCHE
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a href="#destacados" class="btn btn-glass" id="heroFeaturedBtn">
+              VER DESTACADOS
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: MARQUESINA INFINITA -->
+    <section class="marquee-section" aria-label="Atributos de la concesionaria">
+      <div class="marquee-track" id="marqueeTrack">
+        <!-- Grupo 1 -->
+        <div class="marquee-group">
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            </span>
+            Vehículos Deportivos
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><line x1="15" y1="11" x2="18" y2="11"/><line x1="15" y1="13" x2="18" y2="13"/></svg>
+            </span>
+            Motores de Alto Rendimiento
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            </span>
+            Velocidad & Precisión
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            Seguridad Certificada
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            Calidad Premium
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+            Garantía Oficial
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </span>
+            Financiación a Medida
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
+            Concesionaria Oficial
+          </div>
+          <span class="marquee-separator"></span>
+        </div>
+
+        <!-- Grupo 2 (Duplicado exacto para loop continuo sin saltos) -->
+        <div class="marquee-group" aria-hidden="true">
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            </span>
+            Vehículos Deportivos
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><line x1="15" y1="11" x2="18" y2="11"/><line x1="15" y1="13" x2="18" y2="13"/></svg>
+            </span>
+            Motores de Alto Rendimiento
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            </span>
+            Velocidad & Precisión
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            Seguridad Certificada
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            Calidad Premium
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+            Garantía Oficial
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </span>
+            Financiación a Medida
+          </div>
+          <span class="marquee-separator"></span>
+
+          <div class="marquee-item">
+            <span class="marquee-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
+            Concesionaria Oficial
+          </div>
+          <span class="marquee-separator"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: VEHÍCULOS DESTACADOS — CARRUSEL 3D COVERFLOW -->
+    <section class="featured-section" id="destacados">
+      <div class="container">
+        <div class="section-header-flex reveal">
+          <div>
+            <div class="eyebrow">Curaduría Automotriz</div>
+            <h2 class="section-title">SELECCIÓN EXCLUSIVA</h2>
+            <p class="section-subtitle">Vehículos seleccionados para quienes buscan algo diferente.</p>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="prevFeaturedBtn" aria-label="Vehículo anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button class="carousel-btn" id="nextFeaturedBtn" aria-label="Vehículo siguiente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="coverflow-viewport" id="coverflowViewport">
+        <div class="coverflow-stage" id="coverflowStage">
+          <!-- Renderizado dinámicamente desde carousel.js -->
+        </div>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Indicadores de vehículos destacados"></div>
+    </section>
+
+    <!-- SECCIÓN 4: CATÁLOGO DE VEHÍCULOS -->
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">Inventario Completo</div>
+          <h2 class="section-title">ENCONTRÁ TU PRÓXIMO AUTO</h2>
+          <p class="section-subtitle">Explorá nuestro catálogo de vehículos.</p>
+        </div>
+
+        <!-- Buscador -->
+        <div class="search-bar-wrapper reveal">
+          <div class="search-input-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="catalogSearchInput"
+              class="search-input"
+              placeholder="Buscar por marca, modelo o versión (ej. Porsche 911, BMW M4, Ferrari...)"
+              aria-label="Buscar vehículos"
+            />
+            <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Limpiar búsqueda">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs Circulares de Marcas -->
+        <div class="brands-scroll-container reveal" id="brandTabsContainer" role="tablist" aria-label="Filtrar por marca">
+          <!-- Renderizado dinámicamente desde catalog.js -->
+        </div>
+
+        <!-- Filtros Adicionales y Ordenamiento -->
+        <div class="filters-toolbar reveal">
+          <div class="filters-grid">
+            <select id="filterType" class="filter-select" aria-label="Filtrar por tipo de vehículo">
+              <option value="all">Tipo: Todos</option>
+              <option value="Deportivo">Deportivo</option>
+              <option value="SUV">SUV</option>
+              <option value="Sedán">Sedán</option>
+              <option value="Coupé">Coupé</option>
+            </select>
+
+            <select id="filterYear" class="filter-select" aria-label="Filtrar por año">
+              <option value="all">Año: Todos</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+            </select>
+
+            <select id="filterPrice" class="filter-select" aria-label="Filtrar por rango de precio">
+              <option value="all">Precio: Todos</option>
+              <option value="0-100000">Hasta USD 100.000</option>
+              <option value="100000-200000">USD 100k - 200k</option>
+              <option value="200000-350000">USD 200k - 350k</option>
+              <option value="350000-9999999">Más de USD 350k</option>
+            </select>
+
+            <select id="filterTransmission" class="filter-select" aria-label="Filtrar por transmisión">
+              <option value="all">Transmisión: Todas</option>
+              <option value="Automática">Automática</option>
+              <option value="Manual">Manual</option>
+            </select>
+
+            <select id="filterFuel" class="filter-select" aria-label="Filtrar por combustible">
+              <option value="all">Combustible: Todos</option>
+              <option value="Nafta">Nafta</option>
+              <option value="Híbrido">Híbrido</option>
+              <option value="Eléctrico">Eléctrico</option>
+            </select>
+
+            <select id="sortOrder" class="filter-select" aria-label="Ordenar vehículos">
+              <option value="featured">Ordenar: Destacados</option>
+              <option value="price-asc">Precio: Menor a Mayor</option>
+              <option value="price-desc">Precio: Mayor a Menor</option>
+              <option value="year-desc">Año: Más recientes</option>
+            </select>
+          </div>
+
+          <div class="catalog-status-bar">
+            <span id="resultsCounter">Mostrando vehículos</span>
+            <button type="button" id="resetFiltersBtn" class="reset-filters-btn hidden">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Restablecer filtros
+            </button>
+          </div>
+        </div>
+
+        <!-- Grilla de Vehículos (Exactamente 2 columnas en móvil) -->
+        <div class="vehicles-grid" id="vehiclesGrid">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <!-- Botón Carga Progresiva -->
+        <div class="load-more-wrap" id="loadMoreWrap">
+          <button type="button" class="btn btn-glass" id="loadMoreBtn">
+            VER MÁS VEHÍCULOS
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN SOBRE NOSOTROS — BRAND EXPERIENCE -->
+    <section class="about-experience-section" id="nosotros" aria-label="Sobre nosotros">
+      <!-- BLOQUE 01: CINEMATIC BRAND STORY -->
+      <div class="cinematic-story" id="cinematicStory">
+        <div class="cinematic-story-media" id="cinematicStoryMedia">
+          <video
+            class="cinematic-story-video"
+            autoplay
+            muted
+            playsinline
+            loop
+            poster="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1920&q=85"
+          >
+            <source src="Assets/VideoAboutsUS/VideoCTA.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="cinematic-story-overlay"></div>
+
+        <div class="container cinematic-story-container">
+          <div class="cinematic-story-card reveal">
+            <div class="eyebrow">SOBRE NOSOTROS</div>
+            <h2 class="cinematic-story-title">
+              MÁS QUE AUTOS, UNA FORMA DE ENTENDER EL AUTOMOVILISMO.
+            </h2>
+            <p class="cinematic-story-text">
+              Nos apasiona encontrar vehículos que representen calidad, diseño y personalidad. Trabajamos para ofrecer una experiencia de compra transparente, exclusiva y personalizada.
+            </p>
+            <div class="cinematic-story-actions">
+              <a href="#nuestra-historia" class="btn btn-glass" id="exploreHistoryBtn">
+                CONOCÉ NUESTRA HISTORIA
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F9FF03" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 02: ANIMATED STATISTICS -->
+      <div class="animated-stats-block" id="animatedStatsBlock">
+        <div class="container">
+          <div class="stats-glass-panel">
+            <div class="stat-box" style="transition-delay: 0ms;">
+              <div class="stat-value" data-target="500" data-prefix="+" data-suffix="">+0</div>
+              <div class="stat-desc">Vehículos vendidos</div>
+            </div>
+
+            <div class="stat-box" style="transition-delay: 100ms;">
+              <div class="stat-value" data-target="10" data-prefix="+" data-suffix="">+0</div>
+              <div class="stat-desc">Años de experiencia</div>
+            </div>
+
+            <div class="stat-box" style="transition-delay: 200ms;">
+              <div class="stat-value" data-target="98" data-prefix="" data-suffix="%">0%</div>
+              <div class="stat-desc">Clientes satisfechos</div>
+            </div>
+
+            <div class="stat-box" style="transition-delay: 300ms;">
+              <div class="stat-value" data-target="300" data-prefix="+" data-suffix="">+0</div>
+              <div class="stat-desc">Clientes recurrentes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 02.5: INFINITE LOGO CAROUSEL (MARCAS QUE TRABAJAMOS) -->
+      <div class="brands-marquee-block" id="brandsMarqueeBlock" aria-label="Marcas que trabajamos">
+        <div class="container">
+          <div class="brands-marquee-header reveal">
+            <div class="eyebrow">Marcas que trabajamos</div>
+          </div>
+        </div>
+
+        <div class="brands-marquee-rows">
+          <div class="logo-marquee-viewport">
+            <div class="logo-marquee-track logo-marquee-track--left" id="brandMarqueeRowLeft">
+              <!-- Renderizado dinámicamente desde BRANDS_DATA -->
+            </div>
+          </div>
+
+          <div class="logo-marquee-viewport">
+            <div class="logo-marquee-track logo-marquee-track--right" id="brandMarqueeRowRight">
+              <!-- Renderizado dinámicamente desde BRANDS_DATA -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 03: INTERACTIVE AUTOMOTIVE STORY TIMELINE -->
+      <div class="story-timeline-section" id="nuestra-historia" aria-label="Nuestra historia">
+        <div class="container">
+          <div class="reveal">
+            <div class="eyebrow">OUR JOURNEY</div>
+            <h2 class="section-title">UNA HISTORIA EN MOVIMIENTO</h2>
+            <p class="section-subtitle">
+              Cada etapa representa una evolución, una experiencia y una pasión por los automóviles.
+            </p>
+          </div>
+
+          <!-- Timeline Horizontal Interactiva -->
+          <div class="timeline-nav-wrapper reveal" id="timelineNavWrapper">
+            <div class="timeline-track-container" id="timelineTrackContainer" role="tablist" aria-label="Etapas históricas">
+              <div class="timeline-base-line"></div>
+              <div class="timeline-progress-line" id="timelineProgressLine"></div>
+              <!-- Nodos renderizados dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Escenario Editorial de la Etapa Activa -->
+          <div class="timeline-stage-card reveal" id="timelineStageCard" tabindex="0" aria-live="polite">
+            <div class="timeline-media-stage" id="timelineMediaStage">
+              <span class="timeline-optional-badge" id="timelineOptionalBadge">Fundación</span>
+              <!-- Imágenes con crossfade renderizadas dinámicamente -->
+              <div class="timeline-media-overlay"></div>
+            </div>
+
+            <div class="timeline-narrative-panel">
+              <div class="timeline-step-header">
+                <div class="timeline-step-counter" id="timelineStepCounter">ETAPA <span>01</span> / 05</div>
+                <div class="timeline-autoplay-indicator" id="timelineAutoplayStatus">
+                  <span class="timeline-pulse-dot"></span>
+                  <span>Historia interactiva</span>
+                </div>
+              </div>
+
+              <div class="timeline-content-animated" id="timelineContentAnimated">
+                <div class="timeline-big-year" id="timelineBigYear">2015</div>
+                <h3 class="timeline-stage-title" id="timelineStageTitle">EL COMIENZO</h3>
+                <p class="timeline-stage-desc" id="timelineStageDesc">
+                  Todo comenzó con una pasión por los automóviles y el deseo de ofrecer una experiencia de compra diferente.
+                </p>
+              </div>
+
+              <div class="timeline-controls-bar">
+                <div class="timeline-arrows-group">
+                  <button type="button" class="carousel-btn" id="timelinePrevBtn" aria-label="Etapa anterior">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  </button>
+                  <button type="button" class="carousel-btn" id="timelineNextBtn" aria-label="Etapa siguiente">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </button>
+                </div>
+
+                <span class="timeline-keyboard-hint">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F9FF03" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F9FF03" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  Navegá con flechas o deslizando
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section class="contact-section" id="contacto">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <div class="eyebrow">Atención Personalizada</div>
+            <h2 class="section-title">SOLICITÁ ASESORAMIENTO PRIVADO</h2>
+            <p class="section-subtitle" style="margin-top: 14px;">
+              Nuestro equipo de especialistas te asesorará en compra directa, permutas de alta gama y planes de financiación personalizada.
+            </p>
+
+            <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 16px; font-size: 0.9rem; color: var(--color-text-secondary);">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="color: var(--color-accent);">●</span>
+                Av. del Libertador 4850, Buenos Aires
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="color: var(--color-accent);">●</span>
+                Lunes a Sábados de 10:00 a 20:00 hs
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="color: var(--color-accent);">●</span>
+                concierge@apexmotors.com
+              </div>
+            </div>
+          </div>
+
+          <form id="generalContactForm" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="contactName">Nombre completo</label>
+              <input type="text" id="contactName" class="form-control" placeholder="Ej. Martín Rodríguez" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactPhone">Teléfono / WhatsApp</label>
+              <input type="tel" id="contactPhone" class="form-control" placeholder="+54 9 11 0000-0000" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactMessage">Vehículo o consulta de interés</label>
+              <textarea id="contactMessage" rows="3" class="form-control" placeholder="Contanos qué vehículo estás buscando o si deseás entregar tu usado en parte de pago..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+              ENVIAR CONSULTA
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN UBICACIÓN, MAPA Y REDES SOCIALES -->
+    <section class="location-section" id="ubicacion" aria-label="Ubicación y contacto directo">
+      <div class="container">
+        <div class="section-header-flex reveal" style="margin-bottom: 32px;">
+          <div>
+            <div class="eyebrow">Showroom Flagship</div>
+            <h2 class="section-title">UBICACIÓN & CONTACTO DIRECTO</h2>
+            <p class="section-subtitle">Visitá nuestro salón privado o conectate directamente con nuestros asesores.</p>
+          </div>
+        </div>
+
+        <div class="location-grid reveal">
+          <!-- Mapa Interactivo Dark Mode -->
+          <div class="map-frame-card">
+            <iframe
+              title="Ubicación Showroom APEX MOTORS - Av. del Libertador 4850, Buenos Aires"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-58.4365%2C-34.5685%2C-58.4205%2C-34.5585&amp;layer=mapnik&amp;marker=-34.5635%2C-58.4285"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+
+            <div class="map-floating-badge">
+              <div>
+                <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); font-weight: 700;">Dirección</div>
+                <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--color-white);">Av. del Libertador 4850, Palermo, Buenos Aires</div>
+              </div>
+              <a
+                href="https://maps.google.com/?q=Av.+del+Libertador+4850,+Buenos+Aires"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                style="padding: 10px 18px; min-height: 40px; font-size: 0.75rem;"
+              >
+                CÓMO LLEGAR
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Canales Directos: Teléfono, Mail y Redes Sociales -->
+          <div class="location-info-card">
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--color-white); margin-bottom: 6px;">
+                CANALES DE ATENCIÓN
+              </h3>
+              <p style="font-size: 0.88rem; color: var(--color-text-secondary); margin-bottom: 20px;">
+                Respuesta inmediata por línea ejecutiva, WhatsApp o correo electrónico.
+              </p>
+
+              <div class="contact-channels-list">
+                <!-- Número de Teléfono / WhatsApp -->
+                <a href="tel:+5491155550199" class="channel-item">
+                  <div class="channel-item-left">
+                    <div class="channel-icon-circle">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="channel-label">Teléfono & WhatsApp</div>
+                      <div class="channel-value">+54 9 11 5555-0199</div>
+                    </div>
+                  </div>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F9FF03" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+
+                <!-- Correo Electrónico -->
+                <div class="channel-item" style="cursor: pointer;" id="copyEmailCard" role="button" tabindex="0" title="Clic para copiar correo">
+                  <div class="channel-item-left">
+                    <div class="channel-icon-circle">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="channel-label">Correo Electrónico</div>
+                      <div class="channel-value">concierge@apexmotors.com</div>
+                    </div>
+                  </div>
+                  <span style="font-size: 0.72rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.06em;">Copiar</span>
+                </div>
+
+                <!-- Horarios de Atención -->
+                <div class="channel-item" style="cursor: default;">
+                  <div class="channel-item-left">
+                    <div class="channel-icon-circle">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="channel-label">Horarios Showroom</div>
+                      <div class="channel-value">Lun a Sáb • 10:00 a 20:00 hs</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Redes Sociales -->
+            <div class="social-links-block">
+              <div class="social-links-title">Seguinos en nuestras redes</div>
+              <div class="social-buttons-row">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram APEX MOTORS">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+
+                <a href="https://wa.me/5491155550199" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp APEX MOTORS">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                </a>
+
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube APEX MOTORS">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                  </svg>
+                </a>
+
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn APEX MOTORS">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       VISTA 2: PÁGINA INDIVIDUAL DEL VEHÍCULO (CARGA DINÁMICA POR ID)
+       ======================================================================== -->
+  <section id="vehicleDetailView" class="vehicle-page hidden" aria-live="polite">
+    <div class="container">
+      <!-- Breadcrumb y retorno -->
+      <div class="breadcrumb-bar">
+        <button type="button" class="breadcrumb-back" id="backToCatalogBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Volver al catálogo
+        </button>
+        <span>/</span>
+        <span id="detailBreadcrumbBrand">Marca</span>
+        <span>/</span>
+        <span id="detailBreadcrumbModel" style="color: var(--color-white);">Modelo</span>
+      </div>
+
+      <!-- Layout Principal: Galería + Panel de Compra/Contacto -->
+      <div class="vehicle-detail-layout">
+        <!-- Columna Izquierda: Galería + Descripción y Ficha Técnica -->
+        <div>
+          <div class="gallery-container">
+            <div class="main-photo-stage" id="mainPhotoStage">
+              <img id="detailMainImg" src="" alt="Fotografía principal del vehículo" />
+              <button type="button" class="gallery-nav-btn prev" id="galleryPrevBtn" aria-label="Foto anterior">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" class="gallery-nav-btn next" id="galleryNextBtn" aria-label="Foto siguiente">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+              <div class="gallery-zoom-hint">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F9FF03" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Ampliar foto
+              </div>
+            </div>
+
+            <div class="thumbnails-strip" id="detailThumbnails">
+              <!-- Miniaturas renderizadas dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Ficha Técnica Completa y Descripción -->
+          <div class="detail-specs-section">
+            <div>
+              <h2 class="section-title" style="font-size: 1.35rem;">CARACTERÍSTICAS TÉCNICAS</h2>
+              <div class="specs-table-grid" id="detailSpecsTable" style="margin-top: 16px;">
+                <!-- Tabla de specs -->
+              </div>
+            </div>
+
+            <div>
+              <h3 class="section-title" style="font-size: 1.35rem;">DESCRIPCIÓN DEL VEHÍCULO</h3>
+              <p id="detailDescription" style="margin-top: 12px; color: var(--color-text-secondary); line-height: 1.75; font-size: 0.95rem;"></p>
+            </div>
+
+            <div>
+              <h3 class="section-title" style="font-size: 1.35rem;">EQUIPAMIENTO, SEGURIDAD Y CONFORT</h3>
+              <div class="equipment-list" id="detailEquipmentList" style="margin-top: 16px;">
+                <!-- Lista de equipamiento -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Panel Destacado de Precio, Financiación y Contacto -->
+        <aside class="purchase-panel">
+          <div>
+            <div class="condition-pill">
+              <span id="detailCondition">Usado Seleccionado</span>
+              <span>|</span>
+              <span id="detailYearTop">2024</span>
+              <span>|</span>
+              <span id="detailKmTop">12.500 km</span>
+            </div>
+            <h1 class="vehicle-detail-title" id="detailTitle">Marca Modelo</h1>
+            <p class="vehicle-detail-version" id="detailVersion">Versión</p>
+          </div>
+
+          <div class="detail-price-box">
+            <div class="detail-price-main" id="detailPrice">USD 0</div>
+            <div class="financing-badge" id="detailFinancing">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Financiación disponible hasta 48 cuotas fijas
+            </div>
+          </div>
+
+          <div class="quick-specs-grid">
+            <div class="quick-spec-item">
+              <div class="quick-spec-label">Motor</div>
+              <div class="quick-spec-value" id="quickEngine">-</div>
+            </div>
+            <div class="quick-spec-item">
+              <div class="quick-spec-label">Transmisión</div>
+              <div class="quick-spec-value" id="quickTransmission">-</div>
+            </div>
+            <div class="quick-spec-item">
+              <div class="quick-spec-label">Combustible</div>
+              <div class="quick-spec-value" id="quickFuel">-</div>
+            </div>
+            <div class="quick-spec-item">
+              <div class="quick-spec-label">Color</div>
+              <div class="quick-spec-value" id="quickColor">-</div>
+            </div>
+          </div>
+
+          <div class="cta-stack">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="detailWhatsappBtn">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              CONSULTAR POR WHATSAPP
+            </a>
+            <button type="button" class="btn btn-glass" id="detailRequestInfoBtn">
+              SOLICITAR INFORMACIÓN
+            </button>
+          </div>
+
+          <!-- Formulario rápido desplegable de solicitud de información -->
+          <form id="vehicleInquiryForm" class="hidden" style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px; border-top: 1px solid var(--glass-border);">
+            <input type="text" id="inqName" class="form-control" placeholder="Tu nombre completo" required />
+            <input type="tel" id="inqPhone" class="form-control" placeholder="Tu teléfono de contacto" required />
+            <button type="submit" class="btn btn-primary" style="width: 100%;">ENVIAR SOLICITUD</button>
+          </form>
+
+          <div class="dealer-info-box">
+            <div class="dealer-avatar">AM</div>
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem; color: var(--color-white);">APEX MOTORS Concesionario Oficial</div>
+              <div style="font-size: 0.78rem; color: var(--color-text-secondary);">Garantía documentada • Av. del Libertador 4850</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Vehículos Relacionados -->
+      <div style="margin-top: 72px;">
+        <div class="eyebrow">Sugerencias</div>
+        <h2 class="section-title" style="font-size: 1.75rem; margin-bottom: 24px;">VEHÍCULOS RELACIONADOS</h2>
+        <div class="vehicles-grid" id="relatedVehiclesGrid">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox de Galería con Zoom -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Visor de fotografías">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Cerrar visor">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="lightbox-img-container" id="lightboxImgContainer" title="Clic para hacer zoom">
+      <img id="lightboxImg" src="" alt="Vista ampliada" />
+    </div>
+  </div>
+
+  <!-- Botón Flotante de WhatsApp -->
+  <a
+    href="https://wa.me/5491155550199?text=Hola%20APEX%20MOTORS%2C%20quiero%20hacer%20una%20consulta."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Chatear por WhatsApp con APEX MOTORS"
+    title="Chatear por WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.353.615 4.65 1.783 6.673L2.667 29.333l6.835-1.792a13.28 13.28 0 0 0 6.502 1.696c7.364 0 13.337-5.973 13.337-13.337 0-3.562-1.388-6.912-3.908-9.43a13.255 13.255 0 0 0-9.429-3.803zm0 24.318c-2.01 0-3.982-.54-5.702-1.56l-.409-.243-4.056 1.064 1.083-3.954-.266-.424a10.977 10.977 0 0 1-1.694-5.864c0-6.087 4.953-11.04 11.044-11.04 2.95 0 5.722 1.15 7.807 3.237a10.97 10.97 0 0 1 3.232 7.807c0 6.091-4.953 11.044-11.039 11.044zm6.057-8.27c-.332-.166-1.964-.97-2.268-1.08-.305-.111-.526-.166-.748.166-.222.332-.859 1.08-1.053 1.302-.194.222-.388.25-.72.083-.332-.166-1.402-.517-2.671-1.648-.988-.881-1.655-1.97-1.849-2.302-.194-.332-.02-.512.146-.677.15-.149.332-.388.499-.582.166-.194.222-.332.332-.554.111-.222.055-.416-.028-.582-.083-.166-.748-1.803-1.025-2.468-.27-.648-.544-.56-.748-.57-.194-.01-.416-.012-.637-.012s-.582.083-.887.416c-.305.332-1.164 1.138-1.164 2.775s1.192 3.218 1.358 3.44c.166.222 2.345 3.58 5.68 5.02.794.343 1.413.547 1.896.7.796.253 1.521.217 2.094.132.639-.095 1.964-.803 2.241-1.579.277-.776.277-1.441.194-1.579-.083-.139-.305-.222-.637-.388z"/>
+    </svg>
+  </a>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#inicio" class="brand-logo" data-nav="home">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <polygon points="16,2 30,28 22,28 16,16 10,28 2,28" fill="#F9FF03"/>
+              <polygon points="16,20 20,28 12,28" fill="#FFFFFF"/>
+            </svg>
+            APEX<span>MOTORS</span>
+          </a>
+          <p style="margin-top: 14px; max-width: 300px; line-height: 1.6;">
+            Concesionaria boutique especializada en automóviles deportivos, superdeportivos y SUVs de lujo.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio" data-section="inicio">Inicio</a></li>
+            <li><a href="#catalogo" data-section="catalogo">Catálogo completo</a></li>
+            <li><a href="#destacados" data-section="destacados">Selección Exclusiva</a></li>
+            <li><a href="#nosotros" data-section="nosotros">Nosotros</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Marcas</h4>
+          <ul class="footer-links">
+            <li><a href="#catalogo" data-brand-filter="Porsche">Porsche</a></li>
+            <li><a href="#catalogo" data-brand-filter="Ferrari">Ferrari</a></li>
+            <li><a href="#catalogo" data-brand-filter="BMW">BMW M</a></li>
+            <li><a href="#catalogo" data-brand-filter="Mercedes-Benz">Mercedes-AMG</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Showroom</h4>
+          <ul class="footer-links">
+            <li>Av. del Libertador 4850</li>
+            <li>Buenos Aires, Argentina</li>
+            <li>+54 9 11 5555-0199</li>
+            <li>concierge@apexmotors.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 APEX MOTORS. Todos los derechos reservados.</span>
+        <span>Diseño & Ingeniería Automotriz de Alta Gama.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT MODULAR (DATA, NAVIGATION, CAROUSEL, FILTERS, CATALOG, GALLERY)
+       ======================================================================== -->
+  <script>
+    'use strict';
+
+    /* ========================================================================
+       MÓDULO 1: DATA.JS — BASE DE DATOS CENTRALIZADA DE VEHÍCULOS Y MARCAS
+       ======================================================================== */
+    const BRANDS_DATA = [
+      {
+        id: 'all',
+        name: 'Todas',
+        svg: `<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>`
+      },
+      {
+        id: 'Porsche',
+        name: 'Porsche',
+        logo: 'Assets/SVGSTABS/Porsche.png',
+        svg: `<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3z"/><line x1="12" y1="2" x2="12" y2="23"/><line x1="4" y1="11" x2="20" y2="11"/></svg>`
+      },
+      {
+        id: 'Ferrari',
+        name: 'Ferrari',
+        logo: 'Assets/SVGSTABS/Ferrari.png',
+        svg: `<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v11a7 7 0 0 1-14 0V3z"/><path d="M9 14l3-6 3 6"/><line x1="9" y1="7" x2="15" y2="7"/></svg>`
+      },
+      {
+        id: 'BMW',
+        name: 'BMW',
+        logo: 'Assets/SVGSTABS/BMW.svg.webp',
+        svg: `<svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>`
+      },
+      {
+        id: 'Mercedes-Benz',
+        name: 'Mercedes',
+        logo: 'Assets/SVGSTABS/Mercedes.png',
+        svg: `<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="12"/><line x1="12" y1="12" x2="19.5" y2="16.5"/><line x1="12" y1="12" x2="4.5" y2="16.5"/></svg>`
+      },
+      {
+        id: 'Audi',
+        name: 'Audi',
+        logo: 'Assets/SVGSTABS/Audi.png',
+        svg: `<svg viewBox="0 0 24 24" stroke-width="1.7"><circle cx="5.5" cy="12" r="3.2"/><circle cx="9.8" cy="12" r="3.2"/><circle cx="14.2" cy="12" r="3.2"/><circle cx="18.5" cy="12" r="3.2"/></svg>`
+      },
+      {
+        id: 'Toyota',
+        name: 'Toyota',
+        logo: 'Assets/SVGSTABS/Toyota.png',
+        svg: `<svg viewBox="0 0 24 24" stroke-width="1.7"><ellipse cx="12" cy="12" rx="9" ry="6"/><ellipse cx="12" cy="12" rx="3" ry="6"/><ellipse cx="12" cy="9.5" rx="6.5" ry="2.5"/></svg>`
+      },
+      {
+        id: 'Volkswagen',
+        name: 'VW',
+        logo: 'Assets/SVGSTABS/vw.png',
+        svg: `<svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 7l4.5 9 4.5-9"/><path d="M6.5 11.5l5.5 8 5.5-8"/></svg>`
+      },
+      {
+        id: 'Ford',
+        name: 'Ford',
+        logo: 'Assets/SVGSTABS/Ford.png',
+        svg: `<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="12" rx="9.5" ry="5.5"/><path d="M8 12h8M10 9.5v5"/></svg>`
+      }
+    ];
+
+    const VEHICLES_DATA = [
+      {
+        id: 'porsche-911-gt3',
+        brand: 'Porsche',
+        model: '911 GT3 RS',
+        version: '4.0L Flat-6 PDK Weissach Package',
+        year: 2024,
+        price: 385000,
+        mileage: 2400,
+        fuel: 'Nafta',
+        transmission: 'Automática',
+        type: 'Deportivo',
+        engine: '4.0L 6 Cil. Bóxer (525 CV)',
+        color: 'Negro Jet Metalizado',
+        condition: 'Impecable • Único Dueño',
+        featured: true,
+        tag: 'Destacado',
+        financing: 'Anticipo USD 190.000 y hasta 36 cuotas fijas en USD',
+        description: 'El Porsche 911 GT3 RS representa la máxima expresión de ingeniería derivada de competición homologada para calle. Equipado con aerodinámica activa DRS, paquete Weissach en fibra de carbono expuesta y frenos cerámicos PCCB.',
+        equipment: [
+          'Paquete Weissach con jaula antivuelco de titanio',
+          'Frenos Porsche Ceramic Composite Brake (PCCB)',
+          'Sistema de elevación del eje delantero (Front Axle Lift)',
+          'Butacas integrales tipo bucket en fibra de carbono',
+          'Sistema de sonido BOSE Surround Sound',
+          'Telemetría Porsche Track Precision App'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1611821064430-0d40291d0f0b?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'ferrari-f8-tributo',
+        brand: 'Ferrari',
+        model: 'F8 Tributo',
+        version: '3.9L V8 Twin-Turbo F1 DCT',
+        year: 2023,
+        price: 440000,
+        mileage: 4100,
+        fuel: 'Nafta',
+        transmission: 'Automática',
+        type: 'Deportivo',
+        engine: '3.9L V8 Biturbo (720 CV)',
+        color: 'Nero Daytona',
+        condition: 'Certificado Ferrari Approved',
+        featured: true,
+        tag: 'Exclusivo',
+        financing: 'Financiación corporativa personalizada disponible',
+        description: 'Homenaje al motor V8 más laureado de Maranello. El Ferrari F8 Tributo combina 720 caballos de potencia con una respuesta instantánea sin turbo lag y un chasis calibrado con Side Slip Control 6.1.',
+        equipment: [
+          'Volante en fibra de carbono con LEDs indicadores de cambio',
+          'Escudos Scuderia Ferrari en guardabarros delanteros',
+          'Asientos racing Daytona en cuero y Alcántara',
+          'Display digital para pasajero',
+          'Suspensión magnetorreológica SCM-E',
+          'Llantas forjadas de 20 pulgadas en acabado Grigio Corsa'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1617654112368-307921291f42?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'bmw-m4-competition',
+        brand: 'BMW',
+        model: 'M4 Competition',
+        version: '3.0L M TwinPower Turbo xDrive',
+        year: 2024,
+        price: 168000,
+        mileage: 6800,
+        fuel: 'Nafta',
+        transmission: 'Automática',
+        type: 'Coupé',
+        engine: '3.0L 6 Cil. Biturbo (510 CV)',
+        color: 'Frozen Black Metallic',
+        condition: 'Garantía Oficial Vigente',
+        featured: true,
+        tag: 'M Performance',
+        financing: 'Anticipo 50% y saldo hasta en 48 cuotas',
+        description: 'Equipado con tracción integral inteligente M xDrive con modo 2WD puro y diferencial activo M. Su estética agresiva en pintura Frozen Black y techo de fibra de carbono lo convierten en un referente absoluto.',
+        equipment: [
+          'Techo estructural en fibra de carbono M',
+          'Butacas M Carbon con calefacción y memoria',
+          'Sistema de escape deportivo M con cuatro salidas negras',
+          'BMW Live Cockpit Professional con Head-Up Display M',
+          'Sistema de audio Harman Kardon Surround',
+          'Asistente de conducción y cámaras 360°'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'mercedes-amg-gt',
+        brand: 'Mercedes-Benz',
+        model: 'AMG GT 63 S',
+        version: '4.0L V8 Biturbo 4MATIC+ Coupé',
+        year: 2024,
+        price: 245000,
+        mileage: 5200,
+        fuel: 'Nafta',
+        transmission: 'Automática',
+        type: 'Coupé',
+        engine: '4.0L V8 Biturbo (639 CV)',
+        color: 'Gris Grafito Magno',
+        condition: 'Impecable • Service Oficial',
+        featured: true,
+        tag: 'AMG',
+        financing: 'Tasa preferencial con entrega de usado en parte de pago',
+        description: 'Gran Turismo de cuatro puertas con alma de circuito. El Mercedes-AMG GT 63 S acelera de 0 a 100 km/h en 3.2 segundos con el confort y refinamiento tecnológico característico de Affalterbach.',
+        equipment: [
+          'Suspensión neumática AMG RIDE CONTROL+',
+          'Eje trasero direccional activo',
+          'Sistema multimedia MBUX con pantallas duales widescreen',
+          'Sonido Burmester High-End 3D Surround',
+          'Paquete AMG Night exterior e interior en carbono',
+          'Iluminación ambiental activa de 64 colores'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'audi-rs-etron-gt',
+        brand: 'Audi',
+        model: 'RS e-tron GT',
+        version: 'Quattro Performance 646 CV',
+        year: 2025,
+        price: 192000,
+        mileage: 950,
+        fuel: 'Eléctrico',
+        transmission: 'Automática',
+        type: 'Sedán',
+        engine: 'Dual Motor Eléctrico (646 CV)',
+        color: 'Negro Mito Metalizado',
+        condition: '0km / Patentado 2025',
+        featured: true,
+        tag: 'Eléctrico',
+        financing: 'Financiación directa sin interés en 24 meses',
+        description: 'El futuro de Audi Sport. Arquitectura de 800 voltios, carga ultrarrápida y una entrega de torque instantánea de 830 Nm con tracción integral eléctrica quattro.',
+        equipment: [
+          'Faros Matrix LED con luz láser Audi',
+          'Techo panorámico de cristal aislante',
+          'Dirección en las cuatro ruedas',
+          'Sonido deportivo e-tron Sport Sound',
+          'Sistema de audio Bang & Olufsen 3D',
+          'Carga rápida DC hasta 270 kW'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'porsche-cayenne-turbo-gt',
+        brand: 'Porsche',
+        model: 'Cayenne Turbo GT',
+        version: '4.0L V8 Biturbo Tiptronic S',
+        year: 2024,
+        price: 279000,
+        mileage: 8900,
+        fuel: 'Nafta',
+        transmission: 'Automática',
+        type: 'SUV',
+        engine: '4.0L V8 Biturbo (659 CV)',
+        color: 'Gris Ártico',
+        condition: 'Impecable • Service Oficial',
+        featured: false,
+        tag: 'SUV Deportiva',
+        financing: 'Aceptamos permutas de menor o mayor valor',
+        description: 'La SUV más rápida en Nürburgring. Combina versatilidad diaria con prestaciones de superdeportivo gracias a su puesta a punto específica de chasis, escape de titanio y aerodinámica en carbono.',
+        equipment: [
+          'Sistema de escape deportivo central en titanio',
+          'Llantas GT Design de 22 pulgadas en Neodyme',
+          'Interior completo en Race-Tex negro con costuras contraste',
+          'Porsche Dynamic Chassis Control (PDCC)',
+          'Frenos cerámicos PCCB de serie',
+          'Asistente de visión nocturna y control crucero adaptativo'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'toyota-gr-supra',
+        brand: 'Toyota',
+        model: 'GR Supra 3.0',
+        version: 'Gazoo Racing Edición Limitada',
+        year: 2023,
+        price: 94000,
+        mileage: 11200,
+        fuel: 'Nafta',
+        transmission: 'Manual',
+        type: 'Deportivo',
+        engine: '3.0L 6 Cil. Turbo (387 CV)',
+        color: 'Amarillo Nitro / Negro',
+        condition: 'Colección • Manual 6 Vel.',
+        featured: false,
+        tag: 'Manual 6M',
+        financing: 'Anticipo USD 45.000 y cuotas fijas',
+        description: 'Desarrollado por Toyota Gazoo Racing en colaboración con leyendas del automovilismo. Caja manual de 6 velocidades con sistema iMT, distribución de pesos 50:50 y centro de gravedad ultrabajo.',
+        equipment: [
+          'Transmisión manual inteligente de 6 velocidades (iMT)',
+          'Diferencial trasero activo deportivo',
+          'Suspensión variable adaptativa AVS',
+          'Sistema de sonido JBL de 12 altavoces',
+          'Head-Up Display a color',
+          'Butacas deportivas en cuero y Alcántara'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1626668893632-6f3a4466d22f?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1619682817481-e994891cd1f5?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'ford-mustang-dark-horse',
+        brand: 'Ford',
+        model: 'Mustang Dark Horse',
+        version: '5.0L Coyote V8 Tremec 6M',
+        year: 2024,
+        price: 118000,
+        mileage: 3200,
+        fuel: 'Nafta',
+        transmission: 'Manual',
+        type: 'Coupé',
+        engine: '5.0L V8 Aspirado (507 CV)',
+        color: 'Blue Ember Metallic',
+        condition: 'Importación Directa',
+        featured: false,
+        tag: 'V8 Aspirado',
+        financing: 'Financiación prendaria hasta 36 meses',
+        description: 'El Mustang atmosférico más capaz jamás fabricado para pista y calle. Equipa el motor V8 Coyote de cuarta generación acoplado a una caja manual TREMEC de 6 velocidades con pomo de titanio.',
+        equipment: [
+          'Caja manual TREMEC TR-3160 de 6 marchas',
+          'Amortiguadores adaptativos MagneRide',
+          'Diferencial Torsen de deslizamiento limitado',
+          'Frenos Brembo de 6 pistones adelante',
+          'Pantallas curvas duales de 12.4" y 13.2"',
+          'Escape activo con 4 modos de sonido'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1547744152-14d985cb937f?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'volkswagen-golf-r',
+        brand: 'Volkswagen',
+        model: 'Golf R 20 Years',
+        version: '2.0 TSI 4MOTION DSG',
+        year: 2023,
+        price: 76500,
+        mileage: 14500,
+        fuel: 'Nafta',
+        transmission: 'Automática',
+        type: 'Deportivo',
+        engine: '2.0L Turbo (333 CV)',
+        color: 'Negro Profundo Perlado',
+        condition: 'Edición Aniversario',
+        featured: false,
+        tag: '4MOTION',
+        financing: 'Anticipo 40% y saldo en cuotas',
+        description: 'Hot-hatch definitivo con tracción integral 4MOTION con R-Performance Torque Vectoring, modo Drift y escape de titanio Akrapovič.',
+        equipment: [
+          'Sistema de escape en titanio Akrapovič',
+          'Tracción 4MOTION con vectorización de torque',
+          'Modo de conducción Nürburgring y Drift',
+          'Butacas deportivas R en cuero Nappa',
+          'Techo solar panorámico eléctrico',
+          'Asistente de conducción Travel Assist'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'audi-rsq8',
+        brand: 'Audi',
+        model: 'RS Q8 Performance',
+        version: '4.0L V8 TFSI Mild-Hybrid Quattro',
+        year: 2024,
+        price: 235000,
+        mileage: 7400,
+        fuel: 'Híbrido',
+        transmission: 'Automática',
+        type: 'SUV',
+        engine: '4.0L V8 Mild-Hybrid (600 CV)',
+        color: 'Gris Daytona Perlado',
+        condition: 'Impecable • Único Dueño',
+        featured: false,
+        tag: 'Híbrido',
+        financing: 'Plan corporativo y leasing disponible',
+        description: 'El buque insignia deportivo de la familia Q de Audi. Potencia V8 Mild-Hybrid con suspensión neumática adaptativa sport y lujo artesanal en cada detalle.',
+        equipment: [
+          'Llantas de aleación Audi Sport de 23 pulgadas',
+          'Suspensión neumática adaptativa RS',
+          'Asientos deportivos RS con ventilación y masajes',
+          'Cierre asistido de puertas (Soft Close)',
+          'Faros HD Matrix LED oscurecidos',
+          'Paquete óptico negro brillante'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'bmw-x6-m',
+        brand: 'BMW',
+        model: 'X6 M Competition',
+        version: '4.4L V8 M TwinPower Mild-Hybrid',
+        year: 2024,
+        price: 228000,
+        mileage: 6100,
+        fuel: 'Híbrido',
+        transmission: 'Automática',
+        type: 'SUV',
+        engine: '4.4L V8 Mild-Hybrid (625 CV)',
+        color: 'Black Sapphire Metallic',
+        condition: 'Garantía Oficial BMW',
+        featured: false,
+        tag: 'M Competition',
+        financing: 'Anticipo USD 110.000 y financiación directa',
+        description: 'Presencia imponente y dinámica incomparable. El BMW X6 M Competition incorpora tecnología Mild-Hybrid de 48V para una respuesta inmediata y cabina curva BMW Curved Display.',
+        equipment: [
+          'BMW Curved Display con sistema operativo 8.5',
+          'Tapizado en cuero integral Merino Negro',
+          'Techo panorámico Sky Lounge iluminado',
+          'Sistema de audio Bowers & Wilkins Diamond',
+          'Frenos compuestos M con pinzas en negro brillo',
+          'Paquete exterior M Carbono'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=1400&q=85'
+        ]
+      },
+      {
+        id: 'mercedes-c63-amg',
+        brand: 'Mercedes-Benz',
+        model: 'C 63 S E Performance',
+        version: '2.0L Turbo + Motor Eléctrico F1',
+        year: 2025,
+        price: 179000,
+        mileage: 1200,
+        fuel: 'Híbrido',
+        transmission: 'Automática',
+        type: 'Sedán',
+        engine: 'Híbrido Enchufable (680 CV)',
+        color: 'Negro Obsidiana',
+        condition: '0km / Entrega Inmediata',
+        featured: false,
+        tag: '680 CV',
+        financing: 'Financiación tasa 0% a 18 meses',
+        description: 'Tecnología híbrida derivada directamente de la Fórmula 1. Combina un motor turboalimentado eléctrico con un propulsor trasero de dos velocidades para alcanzar 680 CV y 1.020 Nm de torque.',
+        equipment: [
+          'Sistema híbrido AMG E PERFORMANCE con batería HPB80',
+          'Asientos AMG Performance de segunda generación',
+          'Eje trasero direccional hasta 2.5 grados',
+          'AMG Track Pace integrado en MBUX',
+          'Faros DIGITAL LIGHT con proyección',
+          'Llantas forjadas AMG de 20 pulgadas'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1400&q=85'
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       DATOS CENTRALIZADOS DE HISTORIA (EDITABLE PARA HISTORIA REAL)
+       ======================================================================== */
+    const STORY_TIMELINE_DATA = [
+      {
+        id: 'stage-2015',
+        year: '2015',
+        title: 'EL COMIENZO',
+        description: 'Todo comenzó con una pasión por los automóviles y el deseo de ofrecer una experiencia de compra diferente. Inauguramos nuestro primer espacio boutique enfocado en unidades seleccionadas con trazabilidad certificada.',
+        image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85',
+        optionalLabel: 'Fundación & Visión'
+      },
+      {
+        id: 'stage-2018',
+        year: '2018',
+        title: 'PRIMEROS GRANDES PASOS',
+        description: 'Consolidamos alianzas con coleccionistas privados y expandimos nuestro inventario hacia deportivos europeos de edición limitada, estableciendo nuevos estándares de inspección técnica y transparencia.',
+        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85',
+        optionalLabel: 'Alianzas Exclusivas'
+      },
+      {
+        id: 'stage-2021',
+        year: '2021',
+        title: 'UNA NUEVA ETAPA',
+        description: 'Inauguramos nuestro showroom insignia de arquitectura minimalista y estética Dark Luxury, integrando asesoramiento financiero a medida y logística puerta a puerta en todo el país.',
+        image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1400&q=85',
+        optionalLabel: 'Nuevo Showroom'
+      },
+      {
+        id: 'stage-2024',
+        year: '2024',
+        title: 'CRECIMIENTO Y EXPANSIÓN',
+        description: 'Superamos los 500 vehículos de alta gama entregados con un 98% de satisfacción, incorporando una división especializada en superdeportivos, vehículos híbridos de alto rendimiento y gestión de colecciones.',
+        image: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1400&q=85',
+        optionalLabel: 'Liderazgo Regional'
+      },
+      {
+        id: 'stage-2026',
+        year: '2026',
+        title: 'MIRANDO HACIA EL FUTURO',
+        description: 'Reimaginamos el retail automotriz combinando curaduría editorial, experiencias digitales inmersivas y movilidad eléctrica de ultra performance para una nueva generación de entusiastas.',
+        image: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1400&q=85',
+        optionalLabel: 'Innovación & Futuro'
+      }
+    ];
+
+    /* ========================================================================
+       UTILIDADES COMPARTIDAS (DRY)
+       ======================================================================== */
+    const Utils = {
+      formatPrice(value) {
+        return `USD ${value.toLocaleString('es-AR')}`;
+      },
+      formatKm(km) {
+        return km === 0 ? '0 km' : `${km.toLocaleString('es-AR')} km`;
+      },
+      showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F9FF03" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>${message}</span>
+        `;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 350);
+        }, 3800);
+      }
+    };
+
+    /* ========================================================================
+       MÓDULO 2: CAROUSEL.JS — CARRUSEL 3D COVERFLOW INTERACTIVO
+       ======================================================================== */
+    class CoverflowCarousel {
+      constructor(vehicles) {
+        this.items = vehicles.filter(v => v.featured);
+        this.currentIndex = 0;
+        this.autoplayInterval = null;
+        this.isPaused = false;
+
+        this.stage = document.getElementById('coverflowStage');
+        this.dotsContainer = document.getElementById('carouselDots');
+        this.viewport = document.getElementById('coverflowViewport');
+        this.prevBtn = document.getElementById('prevFeaturedBtn');
+        this.nextBtn = document.getElementById('nextFeaturedBtn');
+
+        this.init();
+      }
+
+      init() {
+        if (!this.stage || this.items.length === 0) return;
+        this.render();
+        this.bindEvents();
+        this.startAutoplay();
+      }
+
+      render() {
+        this.stage.innerHTML = this.items.map((car, index) => `
+          <article class="coverflow-card" data-index="${index}" data-car-id="${car.id}">
+            <div class="coverflow-img-wrap">
+              <span class="coverflow-badge">${car.tag}</span>
+              <img src="${car.images[0]}" alt="${car.brand} ${car.model}" loading="lazy" />
+            </div>
+            <div class="coverflow-body">
+              <div class="coverflow-meta">
+                <div>
+                  <div class="coverflow-brand">${car.brand}</div>
+                  <h3 class="coverflow-model">${car.model}</h3>
+                </div>
+                <span class="coverflow-year">${car.year} • ${Utils.formatKm(car.mileage)}</span>
+              </div>
+              <div class="coverflow-footer">
+                <div>
+                  <div style="font-size: 0.7rem; color: var(--color-text-secondary); text-transform: uppercase;">Valor Contado</div>
+                  <div class="coverflow-price">${Utils.formatPrice(car.price)}</div>
+                </div>
+                <span class="btn-circle-accent" aria-label="Ver detalles de ${car.brand} ${car.model}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        this.dotsContainer.innerHTML = this.items.map((_, index) => `
+          <button type="button" class="carousel-dot ${index === 0 ? 'active' : ''}" data-dot="${index}" aria-label="Ir al vehículo ${index + 1}"></button>
+        `).join('');
+
+        this.updatePositions();
+      }
+
+      updatePositions() {
+        const cards = this.stage.querySelectorAll('.coverflow-card');
+        const dots = this.dotsContainer.querySelectorAll('.carousel-dot');
+        const total = this.items.length;
+        const isMobile = window.innerWidth < 768;
+        const xOffsetBase = isMobile ? 165 : 310;
+
+        cards.forEach((card, index) => {
+          let offset = index - this.currentIndex;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+
+          card.classList.remove('is-center');
+
+          if (offset === 0) {
+            card.classList.add('is-center');
+            card.style.transform = `translate3d(0, 0, 120px) scale(1) rotateY(0deg)`;
+            card.style.opacity = '1';
+            card.style.zIndex = '10';
+          } else if (Math.abs(offset) === 1) {
+            const dir = offset > 0 ? 1 : -1;
+            card.style.transform = `translate3d(${dir * xOffsetBase}px, 12px, -60px) scale(0.84) rotateY(${-dir * 22}deg)`;
+            card.style.opacity = '0.68';
+            card.style.zIndex = '5';
+          } else if (Math.abs(offset) === 2) {
+            const dir = offset > 0 ? 1 : -1;
+            card.style.transform = `translate3d(${dir * xOffsetBase * 1.65}px, 24px, -180px) scale(0.7) rotateY(${-dir * 32}deg)`;
+            card.style.opacity = '0.3';
+            card.style.zIndex = '2';
+          } else {
+            card.style.transform = `translate3d(0, 40px, -300px) scale(0.6)`;
+            card.style.opacity = '0';
+            card.style.zIndex = '1';
+          }
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === this.currentIndex);
+        });
+      }
+
+      next() {
+        this.currentIndex = (this.currentIndex + 1) % this.items.length;
+        this.updatePositions();
+      }
+
+      prev() {
+        this.currentIndex = (this.currentIndex - 1 + this.items.length) % this.items.length;
+        this.updatePositions();
+      }
+
+      goTo(index) {
+        this.currentIndex = index;
+        this.updatePositions();
+      }
+
+      startAutoplay() {
+        this.stopAutoplay();
+        this.autoplayInterval = setInterval(() => {
+          if (!this.isPaused) this.next();
+        }, 4200);
+      }
+
+      stopAutoplay() {
+        if (this.autoplayInterval) clearInterval(this.autoplayInterval);
+      }
+
+      bindEvents() {
+        this.prevBtn.addEventListener('click', () => this.prev());
+        this.nextBtn.addEventListener('click', () => this.next());
+
+        this.viewport.addEventListener('mouseenter', () => { this.isPaused = true; });
+        this.viewport.addEventListener('mouseleave', () => { this.isPaused = false; });
+
+        this.stage.addEventListener('click', (e) => {
+          const card = e.target.closest('.coverflow-card');
+          if (!card) return;
+          const idx = Number(card.dataset.index);
+          if (idx === this.currentIndex) {
+            Router.navigateToVehicle(card.dataset.carId);
+          } else {
+            this.goTo(idx);
+          }
+        });
+
+        this.dotsContainer.addEventListener('click', (e) => {
+          const dot = e.target.closest('.carousel-dot');
+          if (dot) this.goTo(Number(dot.dataset.dot));
+        });
+
+        // Soporte táctil swipe en móviles
+        let touchStartX = 0;
+        this.viewport.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+          this.isPaused = true;
+        }, { passive: true });
+
+        this.viewport.addEventListener('touchend', (e) => {
+          const diff = touchStartX - e.changedTouches[0].screenX;
+          if (Math.abs(diff) > 40) {
+            diff > 0 ? this.next() : this.prev();
+          }
+          this.isPaused = false;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => this.updatePositions());
+      }
+    }
+
+    /* ========================================================================
+       MÓDULO 3: CATALOG.JS & FILTERS.JS — CATÁLOGO, TABS CIRCULARES Y FILTROS
+       ======================================================================== */
+    class VehicleCatalog {
+      constructor(vehicles, brands) {
+        this.allVehicles = vehicles;
+        this.brands = brands;
+        this.visibleCount = 8;
+        this.stepCount = 4;
+
+        this.state = {
+          search: '',
+          brand: 'all',
+          type: 'all',
+          year: 'all',
+          price: 'all',
+          transmission: 'all',
+          fuel: 'all',
+          sort: 'featured'
+        };
+
+        this.cacheDOM();
+        this.renderBrandTabs();
+        this.bindEvents();
+        this.applyFilters();
+      }
+
+      cacheDOM() {
+        this.brandTabsContainer = document.getElementById('brandTabsContainer');
+        this.searchInput = document.getElementById('catalogSearchInput');
+        this.clearSearchBtn = document.getElementById('clearSearchBtn');
+        this.filterType = document.getElementById('filterType');
+        this.filterYear = document.getElementById('filterYear');
+        this.filterPrice = document.getElementById('filterPrice');
+        this.filterTransmission = document.getElementById('filterTransmission');
+        this.filterFuel = document.getElementById('filterFuel');
+        this.sortOrder = document.getElementById('sortOrder');
+        this.resetFiltersBtn = document.getElementById('resetFiltersBtn');
+        this.resultsCounter = document.getElementById('resultsCounter');
+        this.grid = document.getElementById('vehiclesGrid');
+        this.loadMoreWrap = document.getElementById('loadMoreWrap');
+        this.loadMoreBtn = document.getElementById('loadMoreBtn');
+      }
+
+      renderBrandTabs() {
+        this.brandTabsContainer.innerHTML = this.brands.map(brand => `
+          <button
+            type="button"
+            class="brand-tab ${this.state.brand === brand.id ? 'active' : ''}"
+            data-brand="${brand.id}"
+            role="tab"
+            aria-selected="${this.state.brand === brand.id}"
+          >
+            <div class="brand-circle">
+              ${brand.logo ? `<img src="${brand.logo}" alt="${brand.name}" loading="lazy" />` : brand.svg}
+            </div>
+            <span class="brand-label">${brand.name}</span>
+          </button>
+        `).join('');
+      }
+
+      setBrandFilter(brandId) {
+        this.state.brand = brandId;
+        this.visibleCount = 8;
+        this.brandTabsContainer.querySelectorAll('.brand-tab').forEach(tab => {
+          const isActive = tab.dataset.brand === brandId;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', isActive);
+        });
+        this.applyFilters();
+      }
+
+      hasActiveFilters() {
+        return (
+          this.state.search.trim() !== '' ||
+          this.state.brand !== 'all' ||
+          this.state.type !== 'all' ||
+          this.state.year !== 'all' ||
+          this.state.price !== 'all' ||
+          this.state.transmission !== 'all' ||
+          this.state.fuel !== 'all'
+        );
+      }
+
+      applyFilters() {
+        const query = this.state.search.trim().toLowerCase();
+
+        let filtered = this.allVehicles.filter(car => {
+          const matchesSearch = !query ||
+            car.brand.toLowerCase().includes(query) ||
+            car.model.toLowerCase().includes(query) ||
+            car.version.toLowerCase().includes(query);
+
+          const matchesBrand = this.state.brand === 'all' || car.brand === this.state.brand;
+          const matchesType = this.state.type === 'all' || car.type === this.state.type;
+          const matchesYear = this.state.year === 'all' || String(car.year) === this.state.year;
+          const matchesTransmission = this.state.transmission === 'all' || car.transmission === this.state.transmission;
+          const matchesFuel = this.state.fuel === 'all' || car.fuel === this.state.fuel;
+
+          let matchesPrice = true;
+          if (this.state.price !== 'all') {
+            const [min, max] = this.state.price.split('-').map(Number);
+            matchesPrice = car.price >= min && car.price <= max;
+          }
+
+          return matchesSearch && matchesBrand && matchesType && matchesYear && matchesPrice && matchesTransmission && matchesFuel;
+        });
+
+        // Ordenamiento
+        if (this.state.sort === 'price-asc') {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (this.state.sort === 'price-desc') {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (this.state.sort === 'year-desc') {
+          filtered.sort((a, b) => b.year - a.year);
+        }
+
+        this.resetFiltersBtn.classList.toggle('hidden', !this.hasActiveFilters());
+        this.renderGrid(filtered);
+      }
+
+      createCardHTML(car) {
+        return `
+          <article class="vehicle-card" data-car-id="${car.id}" tabindex="0" role="button" aria-label="Ver detalles de ${car.brand} ${car.model}">
+            <div class="card-image-wrap">
+              <span class="card-tag">${car.year}</span>
+              <img src="${car.images[0]}" alt="${car.brand} ${car.model}" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div>
+                <div class="card-brand">${car.brand}</div>
+                <h3 class="card-title">${car.model}</h3>
+              </div>
+
+              <div class="card-specs-mini">
+                <span>${Utils.formatKm(car.mileage)}</span>
+                <span class="spec-dot"></span>
+                <span>${car.transmission}</span>
+                <span class="spec-dot"></span>
+                <span>${car.fuel}</span>
+              </div>
+
+              <div class="card-bottom-row">
+                <div>
+                  <div class="card-price-label">Precio</div>
+                  <div class="card-price">${Utils.formatPrice(car.price)}</div>
+                </div>
+                <span class="btn-circle-accent" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      renderGrid(filteredList) {
+        const total = filteredList.length;
+        const slice = filteredList.slice(0, this.visibleCount);
+
+        this.resultsCounter.textContent = total === 1
+          ? '1 vehículo disponible'
+          : `Mostrando ${slice.length} de ${total} vehículos`;
+
+        if (total === 0) {
+          this.grid.innerHTML = `
+            <div class="empty-state">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F9FF03" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <h3 style="font-family: var(--font-display); font-size: 1.25rem;">No encontramos vehículos con esos criterios</h3>
+              <p style="color: var(--color-text-secondary); max-width: 420px; font-size: 0.9rem;">
+                Probá ajustando los filtros de búsqueda o explorá todo nuestro catálogo disponible.
+              </p>
+              <button type="button" class="btn btn-primary" id="emptyResetBtn" style="margin-top: 8px;">VER TODOS LOS VEHÍCULOS</button>
+            </div>
+          `;
+          this.loadMoreWrap.classList.add('hidden');
+          document.getElementById('emptyResetBtn').addEventListener('click', () => this.resetAll());
+          return;
+        }
+
+        this.grid.innerHTML = slice.map(car => this.createCardHTML(car)).join('');
+        this.loadMoreWrap.classList.toggle('hidden', slice.length >= total);
+      }
+
+      resetAll() {
+        this.state = {
+          search: '',
+          brand: 'all',
+          type: 'all',
+          year: 'all',
+          price: 'all',
+          transmission: 'all',
+          fuel: 'all',
+          sort: 'featured'
+        };
+        this.visibleCount = 8;
+        this.searchInput.value = '';
+        this.clearSearchBtn.classList.remove('visible');
+        this.filterType.value = 'all';
+        this.filterYear.value = 'all';
+        this.filterPrice.value = 'all';
+        this.filterTransmission.value = 'all';
+        this.filterFuel.value = 'all';
+        this.sortOrder.value = 'featured';
+        this.renderBrandTabs();
+        this.applyFilters();
+      }
+
+      bindEvents() {
+        this.brandTabsContainer.addEventListener('click', (e) => {
+          const tab = e.target.closest('.brand-tab');
+          if (tab) this.setBrandFilter(tab.dataset.brand);
+        });
+
+        this.searchInput.addEventListener('input', (e) => {
+          this.state.search = e.target.value;
+          this.clearSearchBtn.classList.toggle('visible', this.state.search.length > 0);
+          this.visibleCount = 8;
+          this.applyFilters();
+        });
+
+        this.clearSearchBtn.addEventListener('click', () => {
+          this.state.search = '';
+          this.searchInput.value = '';
+          this.clearSearchBtn.classList.remove('visible');
+          this.applyFilters();
+        });
+
+        const filterBindings = [
+          [this.filterType, 'type'],
+          [this.filterYear, 'year'],
+          [this.filterPrice, 'price'],
+          [this.filterTransmission, 'transmission'],
+          [this.filterFuel, 'fuel'],
+          [this.sortOrder, 'sort']
+        ];
+
+        filterBindings.forEach(([el, key]) => {
+          el.addEventListener('change', (e) => {
+            this.state[key] = e.target.value;
+            this.visibleCount = 8;
+            this.applyFilters();
+          });
+        });
+
+        this.resetFiltersBtn.addEventListener('click', () => this.resetAll());
+
+        this.loadMoreBtn.addEventListener('click', () => {
+          this.visibleCount += this.stepCount;
+          this.applyFilters();
+        });
+
+        this.grid.addEventListener('click', (e) => {
+          const card = e.target.closest('.vehicle-card');
+          if (card) Router.navigateToVehicle(card.dataset.carId);
+        });
+
+        this.grid.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            const card = e.target.closest('.vehicle-card');
+            if (card) {
+              e.preventDefault();
+              Router.navigateToVehicle(card.dataset.carId);
+            }
+          }
+        });
+      }
+    }
+
+    /* ========================================================================
+       MÓDULO 4: GALLERY.JS — PÁGINA INDIVIDUAL DEL VEHÍCULO Y LIGHTBOX
+       ======================================================================== */
+    class VehicleDetailPage {
+      constructor(vehicles) {
+        this.vehicles = vehicles;
+        this.currentVehicle = null;
+        this.currentImageIndex = 0;
+
+        this.cacheDOM();
+        this.bindEvents();
+      }
+
+      cacheDOM() {
+        this.mainImg = document.getElementById('detailMainImg');
+        this.thumbnailsContainer = document.getElementById('detailThumbnails');
+        this.prevBtn = document.getElementById('galleryPrevBtn');
+        this.nextBtn = document.getElementById('galleryNextBtn');
+        this.mainPhotoStage = document.getElementById('mainPhotoStage');
+
+        this.lightboxOverlay = document.getElementById('lightboxOverlay');
+        this.lightboxImg = document.getElementById('lightboxImg');
+        this.lightboxImgContainer = document.getElementById('lightboxImgContainer');
+        this.lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+        this.requestInfoBtn = document.getElementById('detailRequestInfoBtn');
+        this.inquiryForm = document.getElementById('vehicleInquiryForm');
+        this.relatedGrid = document.getElementById('relatedVehiclesGrid');
+      }
+
+      loadVehicle(carId) {
+        const car = this.vehicles.find(v => v.id === carId) || this.vehicles[0];
+        this.currentVehicle = car;
+        this.currentImageIndex = 0;
+
+        // Actualizar textos e información técnica
+        document.title = `${car.brand} ${car.model} (${car.year}) | APEX MOTORS`;
+        document.getElementById('detailBreadcrumbBrand').textContent = car.brand;
+        document.getElementById('detailBreadcrumbModel').textContent = car.model;
+        document.getElementById('detailCondition').textContent = car.condition;
+        document.getElementById('detailYearTop').textContent = car.year;
+        document.getElementById('detailKmTop').textContent = Utils.formatKm(car.mileage);
+        document.getElementById('detailTitle').textContent = `${car.brand} ${car.model}`;
+        document.getElementById('detailVersion').textContent = car.version;
+        document.getElementById('detailPrice').textContent = Utils.formatPrice(car.price);
+        document.getElementById('detailFinancing').innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          ${car.financing}
+        `;
+
+        document.getElementById('quickEngine').textContent = car.engine;
+        document.getElementById('quickTransmission').textContent = car.transmission;
+        document.getElementById('quickFuel').textContent = car.fuel;
+        document.getElementById('quickColor').textContent = car.color;
+
+        // Link directo a WhatsApp con mensaje prearmado
+        const waText = encodeURIComponent(`Hola APEX MOTORS, me interesa consultar por el ${car.brand} ${car.model} ${car.year} (${Utils.formatPrice(car.price)}).`);
+        document.getElementById('detailWhatsappBtn').href = `https://wa.me/5491155550199?text=${waText}`;
+
+        // Tabla de características técnicas
+        const specs = [
+          ['Marca', car.brand],
+          ['Modelo', car.model],
+          ['Versión', car.version],
+          ['Año', car.year],
+          ['Kilometraje', Utils.formatKm(car.mileage)],
+          ['Combustible', car.fuel],
+          ['Transmisión', car.transmission],
+          ['Motor', car.engine],
+          ['Color Exterior', car.color],
+          ['Tipo de Carrocería', car.type]
+        ];
+
+        document.getElementById('detailSpecsTable').innerHTML = specs.map(([label, val]) => `
+          <div class="spec-row">
+            <span>${label}</span>
+            <span>${val}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('detailDescription').textContent = car.description;
+
+        document.getElementById('detailEquipmentList').innerHTML = car.equipment.map(item => `
+          <div class="equipment-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>${item}</span>
+          </div>
+        `).join('');
+
+        this.inquiryForm.classList.add('hidden');
+        this.renderGallery();
+        this.renderRelated(car);
+      }
+
+      renderGallery() {
+        const images = this.currentVehicle.images;
+        this.mainImg.src = images[this.currentImageIndex];
+        this.mainImg.alt = `${this.currentVehicle.brand} ${this.currentVehicle.model} - Vista ${this.currentImageIndex + 1}`;
+
+        this.thumbnailsContainer.innerHTML = images.map((src, idx) => `
+          <button type="button" class="thumb-btn ${idx === this.currentImageIndex ? 'active' : ''}" data-img-index="${idx}" aria-label="Ver fotografía ${idx + 1}">
+            <img src="${src}" alt="Miniatura ${idx + 1}" loading="lazy" />
+          </button>
+        `).join('');
+      }
+
+      setImage(index) {
+        const total = this.currentVehicle.images.length;
+        this.currentImageIndex = (index + total) % total;
+        this.renderGallery();
+      }
+
+      renderRelated(currentCar) {
+        let related = this.vehicles.filter(v => v.id !== currentCar.id && (v.brand === currentCar.brand || v.type === currentCar.type));
+        if (related.length < 4) {
+          const others = this.vehicles.filter(v => v.id !== currentCar.id && !related.includes(v));
+          related = [...related, ...others];
+        }
+        const selection = related.slice(0, 4);
+
+        this.relatedGrid.innerHTML = selection.map(car => `
+          <article class="vehicle-card" data-car-id="${car.id}" tabindex="0" role="button">
+            <div class="card-image-wrap">
+              <span class="card-tag">${car.year}</span>
+              <img src="${car.images[0]}" alt="${car.brand} ${car.model}" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div>
+                <div class="card-brand">${car.brand}</div>
+                <h3 class="card-title">${car.model}</h3>
+              </div>
+              <div class="card-specs-mini">
+                <span>${Utils.formatKm(car.mileage)}</span>
+                <span class="spec-dot"></span>
+                <span>${car.transmission}</span>
+              </div>
+              <div class="card-bottom-row">
+                <div>
+                  <div class="card-price-label">Precio</div>
+                  <div class="card-price">${Utils.formatPrice(car.price)}</div>
+                </div>
+                <span class="btn-circle-accent">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      openLightbox() {
+        this.lightboxImg.src = this.currentVehicle.images[this.currentImageIndex];
+        this.lightboxImgContainer.classList.remove('zoomed');
+        this.lightboxOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      closeLightbox() {
+        this.lightboxOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      bindEvents() {
+        this.thumbnailsContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('.thumb-btn');
+          if (btn) this.setImage(Number(btn.dataset.imgIndex));
+        });
+
+        this.prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.setImage(this.currentImageIndex - 1);
+        });
+
+        this.nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.setImage(this.currentImageIndex + 1);
+        });
+
+        this.mainPhotoStage.addEventListener('click', () => this.openLightbox());
+        this.lightboxCloseBtn.addEventListener('click', () => this.closeLightbox());
+
+        this.lightboxOverlay.addEventListener('click', (e) => {
+          if (e.target === this.lightboxOverlay) this.closeLightbox();
+        });
+
+        this.lightboxImgContainer.addEventListener('click', () => {
+          this.lightboxImgContainer.classList.toggle('zoomed');
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && this.lightboxOverlay.classList.contains('open')) {
+            this.closeLightbox();
+          }
+        });
+
+        this.requestInfoBtn.addEventListener('click', () => {
+          this.inquiryForm.classList.toggle('hidden');
+        });
+
+        this.inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          Utils.showToast(`Solicitud enviada por ${this.currentVehicle.brand} ${this.currentVehicle.model}. Un asesor te contactará a la brevedad.`);
+          this.inquiryForm.reset();
+          this.inquiryForm.classList.add('hidden');
+        });
+
+        this.relatedGrid.addEventListener('click', (e) => {
+          const card = e.target.closest('.vehicle-card');
+          if (card) Router.navigateToVehicle(card.dataset.carId);
+        });
+      }
+    }
+
+    /* ========================================================================
+       MÓDULO 5: NAVIGATION.JS — ENRUTADOR DE PÁGINAS (HOME <-> VEHICULO?ID=...)
+       ======================================================================== */
+    const Router = {
+      homeView: null,
+      detailView: null,
+      detailController: null,
+      catalogController: null,
+
+      init(detailController, catalogController) {
+        this.homeView = document.getElementById('homeView');
+        this.detailView = document.getElementById('vehicleDetailView');
+        this.detailController = detailController;
+        this.catalogController = catalogController;
+
+        this.bindNavigation();
+        this.handleInitialRoute();
+        window.addEventListener('hashchange', () => this.handleInitialRoute());
+      },
+
+      navigateToVehicle(carId) {
+        window.location.hash = `vehiculo?id=${encodeURIComponent(carId)}`;
+      },
+
+      navigateToHome(targetSectionId = null) {
+        if (window.location.hash.startsWith('#vehiculo')) {
+          window.location.hash = targetSectionId || 'inicio';
+        }
+        this.showHome(targetSectionId);
+      },
+
+      showHome(targetSectionId = null) {
+        this.detailView.classList.add('hidden');
+        this.homeView.classList.remove('hidden');
+        document.title = 'APEX MOTORS | High-End Automotive & Luxury Dealership';
+
+        if (targetSectionId) {
+          const el = document.getElementById(targetSectionId);
+          if (el) {
+            setTimeout(() => {
+              el.scrollIntoView({ behavior: 'smooth' });
+            }, 40);
+          }
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      },
+
+      showVehicleDetail(carId) {
+        this.homeView.classList.add('hidden');
+        this.detailView.classList.remove('hidden');
+        this.detailController.loadVehicle(carId);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      },
+
+      handleInitialRoute() {
+        const hash = window.location.hash;
+        if (hash.startsWith('#vehiculo')) {
+          const queryString = hash.split('?')[1] || '';
+          const params = new URLSearchParams(queryString);
+          const id = params.get('id');
+          this.showVehicleDetail(id);
+        } else {
+          const section = hash.replace('#', '');
+          this.showHome(section || null);
+        }
+      },
+
+      bindNavigation() {
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          mobileBtn.setAttribute('aria-expanded', isOpen);
+          mobileDrawer.setAttribute('aria-hidden', !isOpen);
+        });
+
+        document.querySelectorAll('[data-section]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const sectionId = link.dataset.section;
+            mobileDrawer.classList.remove('open');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            this.navigateToHome(sectionId);
+          });
+        });
+
+        document.querySelectorAll('[data-nav="home"]').forEach(logo => {
+          logo.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.navigateToHome('inicio');
+          });
+        });
+
+        document.getElementById('backToCatalogBtn').addEventListener('click', () => {
+          this.navigateToHome('catalogo');
+        });
+
+        document.querySelectorAll('[data-brand-filter]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const brand = link.dataset.brandFilter;
+            this.navigateToHome('catalogo');
+            this.catalogController.setBrandFilter(brand);
+          });
+        });
+
+        // Efecto navbar al scrollear
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+          navbar.classList.toggle('scrolled', window.scrollY > 40);
+        }, { passive: true });
+      }
+    };
+
+    /* ========================================================================
+       MÓDULO 6: STORY-TIMELINE.JS — LÍNEA DE TIEMPO INTERACTIVA EDITORIAL
+       ======================================================================== */
+    class InteractiveStoryTimeline {
+      constructor(stages) {
+        this.stages = stages;
+        this.currentIndex = 0;
+        this.autoplayTimer = null;
+        this.isPaused = false;
+        this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        this.cacheDOM();
+        if (!this.trackContainer || this.stages.length === 0) return;
+
+        this.renderNodes();
+        this.renderImages();
+        this.updateStage(0, false);
+        this.bindEvents();
+        this.startAutoplay();
+      }
+
+      cacheDOM() {
+        this.section = document.getElementById('nuestra-historia');
+        this.navWrapper = document.getElementById('timelineNavWrapper');
+        this.trackContainer = document.getElementById('timelineTrackContainer');
+        this.progressLine = document.getElementById('timelineProgressLine');
+        this.stageCard = document.getElementById('timelineStageCard');
+        this.mediaStage = document.getElementById('timelineMediaStage');
+        this.optionalBadge = document.getElementById('timelineOptionalBadge');
+        this.stepCounter = document.getElementById('timelineStepCounter');
+        this.contentAnimated = document.getElementById('timelineContentAnimated');
+        this.bigYear = document.getElementById('timelineBigYear');
+        this.stageTitle = document.getElementById('timelineStageTitle');
+        this.stageDesc = document.getElementById('timelineStageDesc');
+        this.prevBtn = document.getElementById('timelinePrevBtn');
+        this.nextBtn = document.getElementById('timelineNextBtn');
+      }
+
+      renderNodes() {
+        const nodesHTML = this.stages.map((stage, idx) => `
+          <button
+            type="button"
+            class="timeline-node ${idx === 0 ? 'is-active' : ''}"
+            data-stage-index="${idx}"
+            role="tab"
+            aria-selected="${idx === 0}"
+            aria-label="Año ${stage.year}: ${stage.title}"
+          >
+            <span class="timeline-dot"></span>
+            <span class="timeline-node-year">${stage.year}</span>
+          </button>
+        `).join('');
+
+        this.trackContainer.insertAdjacentHTML('beforeend', nodesHTML);
+        this.nodes = Array.from(this.trackContainer.querySelectorAll('.timeline-node'));
+      }
+
+      renderImages() {
+        const overlay = this.mediaStage.querySelector('.timeline-media-overlay');
+        const imgsHTML = this.stages.map((stage, idx) => `
+          <img
+            src="${stage.image}"
+            alt="${stage.year} — ${stage.title}"
+            class="timeline-media-img ${idx === 0 ? 'is-active' : ''}"
+            data-img-stage="${idx}"
+            loading="${idx === 0 ? 'eager' : 'lazy'}"
+          />
+        `).join('');
+
+        overlay.insertAdjacentHTML('beforebegin', imgsHTML);
+        this.images = Array.from(this.mediaStage.querySelectorAll('.timeline-media-img'));
+      }
+
+      preloadNextImage(index) {
+        const nextIdx = (index + 1) % this.stages.length;
+        const nextImg = this.images[nextIdx];
+        if (nextImg && nextImg.loading === 'lazy') {
+          nextImg.loading = 'eager';
+        }
+      }
+
+      updateStage(newIndex, animateText = true) {
+        const total = this.stages.length;
+        this.currentIndex = (newIndex + total) % total;
+        const stage = this.stages[this.currentIndex];
+
+        // 1. Actualizar nodos y línea de progreso horizontal
+        this.nodes.forEach((node, idx) => {
+          const isActive = idx === this.currentIndex;
+          const isPassed = idx < this.currentIndex;
+          node.classList.toggle('is-active', isActive);
+          node.classList.toggle('is-passed', isPassed);
+          node.setAttribute('aria-selected', isActive);
+        });
+
+        const progressPercent = total > 1 ? (this.currentIndex / (total - 1)) * 100 : 0;
+        this.progressLine.style.width = `calc(${progressPercent}% - ${progressPercent === 100 ? 72 : 36}px)`;
+        if (progressPercent === 0) {
+          this.progressLine.style.width = '0%';
+        }
+
+        // Centrar nodo activo en scroll horizontal mobile
+        const activeNode = this.nodes[this.currentIndex];
+        if (activeNode && this.navWrapper) {
+          const scrollLeft = activeNode.offsetLeft - (this.navWrapper.clientWidth / 2) + (activeNode.clientWidth / 2);
+          this.navWrapper.scrollTo({ left: Math.max(0, scrollLeft), behavior: 'smooth' });
+        }
+
+        // 2. Crossfade de fotografía cinematográfica + precarga siguiente
+        this.images.forEach((img, idx) => {
+          img.classList.toggle('is-active', idx === this.currentIndex);
+        });
+        this.preloadNextImage(this.currentIndex);
+
+        // 3. Animación editorial en textos (año, título y descripción)
+        const applyContent = () => {
+          const currentNum = String(this.currentIndex + 1).padStart(2, '0');
+          const totalNum = String(total).padStart(2, '0');
+          this.stepCounter.innerHTML = `ETAPA <span>${currentNum}</span> / ${totalNum}`;
+          this.optionalBadge.textContent = stage.optionalLabel || stage.year;
+          this.bigYear.textContent = stage.year;
+          this.stageTitle.textContent = stage.title;
+          this.stageDesc.textContent = stage.description;
+          this.contentAnimated.classList.remove('is-switching');
+        };
+
+        if (animateText && !this.prefersReducedMotion) {
+          this.contentAnimated.classList.add('is-switching');
+          setTimeout(applyContent, 200);
+        } else {
+          applyContent();
+        }
+      }
+
+      next(manual = false) {
+        if (manual) this.pauseAutoplayTemporarily();
+        this.updateStage(this.currentIndex + 1, true);
+      }
+
+      prev(manual = false) {
+        if (manual) this.pauseAutoplayTemporarily();
+        this.updateStage(this.currentIndex - 1, true);
+      }
+
+      startAutoplay() {
+        if (this.prefersReducedMotion) return;
+        this.stopAutoplay();
+        this.autoplayTimer = setInterval(() => {
+          if (!this.isPaused) {
+            this.updateStage(this.currentIndex + 1, true);
+          }
+        }, 6500);
+      }
+
+      stopAutoplay() {
+        if (this.autoplayTimer) clearInterval(this.autoplayTimer);
+      }
+
+      pauseAutoplayTemporarily() {
+        this.isPaused = true;
+        this.stopAutoplay();
+      }
+
+      bindEvents() {
+        // Clic en indicadores circulares
+        this.trackContainer.addEventListener('click', (e) => {
+          const node = e.target.closest('.timeline-node');
+          if (!node) return;
+          this.pauseAutoplayTemporarily();
+          this.updateStage(Number(node.dataset.stageIndex), true);
+        });
+
+        // Botones anterior / siguiente
+        this.prevBtn.addEventListener('click', () => this.prev(true));
+        this.nextBtn.addEventListener('click', () => this.next(true));
+
+        // Pausa al pasar el mouse por la tarjeta editorial
+        this.stageCard.addEventListener('mouseenter', () => { this.isPaused = true; });
+        this.stageCard.addEventListener('mouseleave', () => { this.isPaused = false; });
+
+        // Navegación con flechas del teclado cuando la sección está enfocada o visible
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+          const rect = this.section.getBoundingClientRect();
+          const inView = rect.top < window.innerHeight * 0.75 && rect.bottom > window.innerHeight * 0.25;
+          if (inView) {
+            e.preventDefault();
+            e.key === 'ArrowRight' ? this.next(true) : this.prev(true);
+          }
+        });
+
+        // Swipe horizontal táctil en dispositivos móviles
+        let touchStartX = 0;
+        this.stageCard.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+          this.pauseAutoplayTemporarily();
+        }, { passive: true });
+
+        this.stageCard.addEventListener('touchend', (e) => {
+          const diff = touchStartX - e.changedTouches[0].screenX;
+          if (Math.abs(diff) > 45) {
+            diff > 0 ? this.next(true) : this.prev(true);
+          }
+        }, { passive: true });
+
+        // Parallax sutil en la fotografía activa al hacer scroll
+        if (!this.prefersReducedMotion) {
+          let ticking = false;
+          window.addEventListener('scroll', () => {
+            if (!ticking) {
+              window.requestAnimationFrame(() => {
+                const rect = this.mediaStage.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                  const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+                  const offsetY = (progress - 0.5) * 28;
+                  const activeImg = this.images[this.currentIndex];
+                  if (activeImg) {
+                    activeImg.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(1.02)`;
+                  }
+                }
+                ticking = false;
+              });
+              ticking = true;
+            }
+          }, { passive: true });
+        }
+      }
+    }
+
+    /* ========================================================================
+       INICIALIZACIÓN GLOBAL Y ANIMACIONES SCROLL REVEAL
+       ======================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      const carousel = new CoverflowCarousel(VEHICLES_DATA);
+      const catalog = new VehicleCatalog(VEHICLES_DATA, BRANDS_DATA);
+      const detailPage = new VehicleDetailPage(VEHICLES_DATA);
+      const storyTimeline = new InteractiveStoryTimeline(STORY_TIMELINE_DATA);
+
+      Router.init(detailPage, catalog);
+
+      // Infinite Dual-Row Brand Logo Carousel (usa los mismos logos de BRANDS_DATA)
+      const brandMarqueeLeft = document.getElementById('brandMarqueeRowLeft');
+      const brandMarqueeRight = document.getElementById('brandMarqueeRowRight');
+      if (brandMarqueeLeft && brandMarqueeRight) {
+        const partnerBrands = BRANDS_DATA.filter(b => b.id !== 'all');
+        const buildGroupHTML = (list, isDuplicate = false) => `
+          <div class="logo-marquee-group"${isDuplicate ? ' aria-hidden="true"' : ''}>
+            ${list.map(brand => `
+              <button type="button" class="logo-marquee-card" data-brand-marquee="${brand.id}" aria-label="Ver vehículos ${brand.name}">
+                <span class="logo-marquee-icon">
+                  ${brand.logo ? `<img src="${brand.logo}" alt="${brand.name}" loading="lazy" />` : brand.svg}
+                </span>
+                <span class="logo-marquee-name">${brand.name}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        const reversedBrands = [...partnerBrands].reverse();
+        brandMarqueeLeft.innerHTML = buildGroupHTML(partnerBrands) + buildGroupHTML(partnerBrands, true);
+        brandMarqueeRight.innerHTML = buildGroupHTML(reversedBrands) + buildGroupHTML(reversedBrands, true);
+
+        document.getElementById('brandsMarqueeBlock').addEventListener('click', (e) => {
+          const card = e.target.closest('[data-brand-marquee]');
+          if (!card) return;
+          Router.navigateToHome('catalogo');
+          catalog.setBrandFilter(card.dataset.brandMarquee);
+        });
+      }
+
+      // Scroll suave dedicado desde el botón "CONOCÉ NUESTRA HISTORIA"
+      const exploreHistoryBtn = document.getElementById('exploreHistoryBtn');
+      if (exploreHistoryBtn) {
+        exploreHistoryBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.getElementById('nuestra-historia');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      }
+
+      // Formulario general de contacto
+      const generalForm = document.getElementById('generalContactForm');
+      if (generalForm) {
+        generalForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          Utils.showToast('Consulta recibida. Nuestro equipo de Concierge se comunicará pronto.');
+          generalForm.reset();
+        });
+      }
+
+      // Copiar correo electrónico al portapapeles
+      const copyEmailCard = document.getElementById('copyEmailCard');
+      if (copyEmailCard) {
+        const handleCopyEmail = () => {
+          const email = 'concierge@apexmotors.com';
+          const tempInput = document.createElement('input');
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          Utils.showToast('Correo copiado: concierge@apexmotors.com');
+        };
+        copyEmailCard.addEventListener('click', handleCopyEmail);
+        copyEmailCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleCopyEmail();
+          }
+        });
+      }
+
+      // IntersectionObserver para aparición progresiva suave
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Parallax suave en Cinematic Brand Story
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const storySection = document.getElementById('cinematicStory');
+      const storyMedia = document.getElementById('cinematicStoryMedia');
+
+      if (!prefersReducedMotion && storySection && storyMedia) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const rect = storySection.getBoundingClientRect();
+              const viewportHeight = window.innerHeight;
+              if (rect.top < viewportHeight && rect.bottom > 0) {
+                const progress = (viewportHeight - rect.top) / (viewportHeight + rect.height);
+                const translateY = (progress - 0.5) * 70;
+                storyMedia.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
+              }
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+
+      // Contadores animados progresivos (Animated Statistics - ejecución única)
+      const statsBlock = document.getElementById('animatedStatsBlock');
+      if (statsBlock) {
+        let statsAnimated = false;
+
+        const animateCounters = () => {
+          const boxes = statsBlock.querySelectorAll('.stat-box');
+          const counters = statsBlock.querySelectorAll('.stat-value');
+
+          boxes.forEach(box => box.classList.add('is-visible'));
+
+          counters.forEach(counter => {
+            const target = Number(counter.dataset.target) || 0;
+            const prefix = counter.dataset.prefix || '';
+            const suffix = counter.dataset.suffix || '';
+
+            if (prefersReducedMotion) {
+              counter.textContent = `${prefix}${target}${suffix}`;
+              return;
+            }
+
+            const duration = 1800;
+            const startTime = performance.now();
+
+            const step = (now) => {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              // Ease-out cubic para desaceleración elegante
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const currentVal = Math.round(eased * target);
+              counter.textContent = `${prefix}${currentVal}${suffix}`;
+
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              } else {
+                counter.textContent = `${prefix}${target}${suffix}`;
+              }
+            };
+
+            requestAnimationFrame(step);
+          });
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !statsAnimated) {
+              statsAnimated = true;
+              animateCounters();
+              statsObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+
+        statsObserver.observe(statsBlock);
+      }
+    });
+  </script>
+</body>
+</html>
