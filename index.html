@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="description" content="APEX MOTORS — Concesionaria de automóviles de lujo, deportivos y alta gama. Descubrí nuestra selección exclusiva." />
   <title>APEX MOTORS | High-End Automotive & Luxury Dealership</title>
 
@@ -2819,11 +2819,38 @@
     }
 
     @media (max-width: 767px) {
-      /* Smooth scroll nativo sin saltos (evita contenedor de scroll anidado en iOS/Android) */
-      html, body {
+      /* Bloquear doble-tap zoom y asegurar scroll táctil 100% nativo sin saltos */
+      html {
+        scroll-behavior: auto;
         overflow-x: clip;
-        -webkit-overflow-scrolling: touch;
+        touch-action: manipulation;
+      }
+
+      body {
+        overflow-x: clip;
+        touch-action: manipulation;
         overscroll-behavior-y: auto;
+      }
+
+      a, button, input, select, textarea, article {
+        touch-action: manipulation;
+      }
+
+      /* Evitar saltos de altura al ocultarse/mostrarse la barra de URL del navegador mobile */
+      .hero-section {
+        height: 100svh;
+        min-height: 580px;
+      }
+
+      .cinematic-story {
+        height: auto;
+        min-height: 520px;
+        padding: 64px 0;
+      }
+
+      .cinematic-story-media {
+        inset: 0;
+        height: 100%;
       }
 
       /* Full width: reducir márgenes laterales en mobile */
@@ -3033,9 +3060,43 @@
         gap: 10px;
       }
 
-      /* Vista detalle del vehículo: fotografía principal grande full-bleed en mobile */
+      /* Vista detalle del vehículo: sin cabecera, imagen full-top y botón volver dentro de la imagen */
+      body.is-vehicle-detail .navbar,
+      body.is-vehicle-detail .mobile-scroll-progress {
+        display: none !important;
+      }
+
       .vehicle-page {
-        padding-top: 92px;
+        padding-top: 0;
+      }
+
+      .vehicle-page > .container {
+        position: relative;
+      }
+
+      .vehicle-page .breadcrumb-bar {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 15;
+        margin: 0;
+        padding: 0;
+      }
+
+      .vehicle-page .breadcrumb-bar > span {
+        display: none;
+      }
+
+      .vehicle-page .breadcrumb-back {
+        background: rgba(9, 9, 9, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: var(--radius-pill);
+        padding: 9px 14px;
+        color: var(--color-white);
+        font-size: 0.8rem;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       }
 
       .gallery-container {
@@ -3050,11 +3111,91 @@
         margin-left: calc(50% - 50vw);
         border-radius: 0;
         aspect-ratio: 4 / 3;
-        min-height: 310px;
+        min-height: 330px;
       }
 
       .thumbnails-strip {
         padding: 12px 4px 0;
+      }
+
+      /* Story Timeline mobile: proporcionado, sin cortes laterales y mejores espaciados */
+      .story-timeline-section {
+        padding: 60px 0 68px;
+      }
+
+      .timeline-nav-wrapper {
+        margin: 24px 0 22px;
+        padding: 8px 0 10px;
+        overflow-x: visible;
+      }
+
+      .timeline-track-container {
+        min-width: 100%;
+        padding: 0 4px;
+      }
+
+      .timeline-base-line,
+      .timeline-progress-line {
+        top: 15px;
+        left: 20px;
+        right: 20px;
+      }
+
+      .timeline-node {
+        padding: 4px 2px;
+        gap: 8px;
+      }
+
+      .timeline-dot {
+        width: 24px;
+        height: 24px;
+      }
+
+      .timeline-node-year {
+        font-size: 0.76rem;
+      }
+
+      .timeline-stage-card {
+        border-radius: var(--radius-md);
+      }
+
+      .timeline-media-stage {
+        aspect-ratio: 4 / 3;
+      }
+
+      .timeline-media-img {
+        inset: 0;
+        height: 100%;
+      }
+
+      .timeline-optional-badge {
+        top: 12px;
+        left: 12px;
+        padding: 5px 12px;
+        font-size: 0.68rem;
+      }
+
+      .timeline-narrative-panel {
+        padding: 20px 16px 22px;
+        gap: 18px;
+      }
+
+      .timeline-big-year {
+        font-size: 2.35rem;
+      }
+
+      .timeline-stage-title {
+        font-size: 1.22rem;
+      }
+
+      .timeline-stage-desc {
+        font-size: 0.9rem;
+        line-height: 1.62;
+      }
+
+      .timeline-controls-bar {
+        padding-top: 16px;
+        justify-content: center;
       }
 
       .purchase-panel,
@@ -5299,6 +5440,7 @@
       },
 
       showHome(targetSectionId = null) {
+        document.body.classList.remove('is-vehicle-detail');
         this.detailView.classList.add('hidden');
         this.homeView.classList.remove('hidden');
         document.title = 'APEX MOTORS | High-End Automotive & Luxury Dealership';
@@ -5316,6 +5458,7 @@
       },
 
       showVehicleDetail(carId) {
+        document.body.classList.add('is-vehicle-detail');
         this.homeView.classList.add('hidden');
         this.detailView.classList.remove('hidden');
         this.detailController.loadVehicle(carId);
@@ -5503,10 +5646,10 @@
         });
 
         const progressPercent = total > 1 ? (this.currentIndex / (total - 1)) * 100 : 0;
-        this.progressLine.style.width = `calc(${progressPercent}% - ${progressPercent === 100 ? 72 : 36}px)`;
-        if (progressPercent === 0) {
-          this.progressLine.style.width = '0%';
-        }
+        const lineInset = window.innerWidth < 768 ? 20 : 36;
+        this.progressLine.style.width = progressPercent === 0
+          ? '0%'
+          : `calc(${progressPercent}% - ${progressPercent === 100 ? lineInset * 2 : lineInset}px)`;
 
         // Centrar nodo activo en scroll horizontal mobile
         const activeNode = this.nodes[this.currentIndex];
